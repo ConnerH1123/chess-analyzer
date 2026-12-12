@@ -1,0 +1,236 @@
+{
+  "audit_timestamp_utc": "2026-12-11T18:43:41.916360+00:00",
+  "inputs": {
+    "puzzles": "data\\frozen\\puzzles.csv",
+    "games": "data\\frozen\\games.pgn",
+    "manifest": "data\\processed\\provenance_manifest.json"
+  },
+  "manifest_summary": {
+    "seed": 1800,
+    "puzzle_filter": [
+      1800,
+      2000
+    ],
+    "game_both_elo_filter": [
+      1100,
+      1400
+    ],
+    "game_sample_scope": "source_prefix",
+    "game_scan_limit_mib": 5000,
+    "game_scan_capped": true,
+    "games_scanned_from_source": 16085688,
+    "qualifying_games_in_scanned_prefix": 1778136,
+    "game_source_hash_scope": "prefix",
+    "game_source_bytes_hashed": 5243000000,
+    "game_source_total_bytes": 30885485643
+  },
+  "puzzles": {
+    "rows": 5000,
+    "rating": {
+      "n": 5000,
+      "min": 1800,
+      "median": 1905.0,
+      "max": 2000
+    },
+    "rating_within_requested_range": true,
+    "missing_or_empty_fields": {
+      "PuzzleId": 0,
+      "FEN": 0,
+      "Moves": 0,
+      "Rating": 0,
+      "RatingDeviation": 0,
+      "Popularity": 0,
+      "NbPlays": 0,
+      "Themes": 0,
+      "GameUrl": 0,
+      "OpeningTags": 4041,
+      "DailyDate": 4989
+    },
+    "unique_theme_count": 68,
+    "theme_links": 22297,
+    "focal_theme_counts": {
+      "quietMove": 296,
+      "endgame": 2289,
+      "defensiveMove": 477
+    },
+    "top_20_themes": [
+      {
+        "theme": "middlegame",
+        "puzzles": 2498
+      },
+      {
+        "theme": "crushing",
+        "puzzles": 2448
+      },
+      {
+        "theme": "endgame",
+        "puzzles": 2289
+      },
+      {
+        "theme": "short",
+        "puzzles": 2269
+      },
+      {
+        "theme": "long",
+        "puzzles": 2060
+      },
+      {
+        "theme": "advantage",
+        "puzzles": 2007
+      },
+      {
+        "theme": "master",
+        "puzzles": 746
+      },
+      {
+        "theme": "veryLong",
+        "puzzles": 581
+      },
+      {
+        "theme": "fork",
+        "puzzles": 564
+      },
+      {
+        "theme": "sacrifice",
+        "puzzles": 529
+      },
+      {
+        "theme": "defensiveMove",
+        "puzzles": 477
+      },
+      {
+        "theme": "mate",
+        "puzzles": 472
+      },
+      {
+        "theme": "advancedPawn",
+        "puzzles": 413
+      },
+      {
+        "theme": "pin",
+        "puzzles": 410
+      },
+      {
+        "theme": "kingsideAttack",
+        "puzzles": 337
+      },
+      {
+        "theme": "discoveredAttack",
+        "puzzles": 314
+      },
+      {
+        "theme": "quietMove",
+        "puzzles": 296
+      },
+      {
+        "theme": "deflection",
+        "puzzles": 286
+      },
+      {
+        "theme": "attraction",
+        "puzzles": 266
+      },
+      {
+        "theme": "exposedKing",
+        "puzzles": 260
+      }
+    ],
+    "daily_date": {
+      "nonempty_rows": 11,
+      "missing_or_empty_rows": 4989,
+      "malformed_values": 0,
+      "distinct_utc_dates": 11,
+      "min_utc_date": "2021-05-18",
+      "max_utc_date": "2026-05-05"
+    }
+  },
+  "games": {
+    "rows": 1000,
+    "white_elo": {
+      "n": 1000,
+      "min": 1100,
+      "median": 1263.0,
+      "max": 1400
+    },
+    "black_elo": {
+      "n": 1000,
+      "min": 1100,
+      "median": 1261.0,
+      "max": 1400
+    },
+    "ratings_within_requested_range": true,
+    "missing_or_empty_headers": {
+      "Date": 0,
+      "WhiteElo": 0,
+      "BlackElo": 0,
+      "TimeControl": 0,
+      "Result": 0,
+      "Event": 0,
+      "ECO": 0
+    },
+    "date_coverage": {
+      "valid_dates": 1000,
+      "unknown_or_invalid_dates": 0,
+      "distinct_days": 6,
+      "min": "2026-11-01",
+      "max": "2026-11-06",
+      "games_by_day": {
+        "2026-11-01": 187,
+        "2026-11-02": 194,
+        "2026-11-03": 192,
+        "2026-11-04": 203,
+        "2026-11-05": 186,
+        "2026-11-06": 38
+      }
+    },
+    "top_time_controls": [
+      {
+        "time_control": "600+0",
+        "games": 233
+      },
+      {
+        "time_control": "300+0",
+        "games": 220
+      },
+      {
+        "time_control": "180+0",
+        "games": 203
+      },
+      {
+        "time_control": "180+2",
+        "games": 136
+      },
+      {
+        "time_control": "300+3",
+        "games": 109
+      },
+      {
+        "time_control": "600+5",
+        "games": 57
+      },
+      {
+        "time_control": "900+10",
+        "games": 15
+      },
+      {
+        "time_control": "1800+0",
+        "games": 5
+      },
+      {
+        "time_control": "900+0",
+        "games": 4
+      },
+      {
+        "time_control": "600+3",
+        "games": 2
+      }
+    ]
+  },
+  "baseline_and_limits": [
+    "Puzzle theme counts are descriptive multi-label counts; one puzzle may contribute to several themes.",
+    "Puzzle rating and game player Elo describe different populations and are not paired skill measurements.",
+    "The game sample is a seeded reservoir from the scanned compressed source prefix, not the complete monthly archive.",
+    "The game-source SHA-256 is a prefix hash unless the manifest explicitly says hash_scope=full.",
+    "This audit does not label game positions as quiet, defensive, or endgame decisions and does not estimate study effects."
+  ]
+}

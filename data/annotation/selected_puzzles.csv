@@ -1,0 +1,75 @@
+﻿puzzle_id,puzzle_rating,puzzle_rating_band,popularity,plays,puzzle_tactic_tags_context_only,all_source_themes,solver_position_count,source_record,source_game_url
+wPeJ3,1201,1200-1299,97,3110,cornerMate,cornerMate mate mateIn1 oneMove opening,1,frozen_processed_sample,https://lichess.org/game/03N4Q3se/black#32
+FpG7S,1211,1200-1299,83,2381,bodenMate;sacrifice,bodenMate master mate mateIn2 middlegame queensideAttack sacrifice short,2,frozen_processed_sample,https://lichess.org/game/p0F7lj8A#35
+IAoRj,1213,1200-1299,90,645,blindSwineMate,blindSwineMate endgame master mate mateIn1 oneMove rookEndgame,1,frozen_processed_sample,https://lichess.org/game/KUMc7GDi#69
+vIOVQ,1226,1200-1299,98,1342,triangleMate,mate mateIn1 middlegame oneMove triangleMate,1,frozen_processed_sample,https://lichess.org/game/Vpg3rHcV/black#60
+UnMg1,1230,1200-1299,96,1447,attackingF2F7,attackingF2F7 mate mateIn1 oneMove opening,1,frozen_processed_sample,https://lichess.org/game/P7grTC18/black#18
+y2TE4,1231,1200-1299,100,265,hookMate,hookMate mate mateIn1 middlegame oneMove,1,frozen_processed_sample,https://lichess.org/game/LhzrCB0e/black#36
+7CLry,1246,1200-1299,90,4087,anastasiaMate;attraction;sacrifice,anastasiaMate attraction kingsideAttack master mate mateIn2 middlegame sacrifice short,2,frozen_processed_sample,https://lichess.org/game/xMPlAWRu/black#50
+XEOvd,1250,1200-1299,89,909,arabianMate,arabianMate endgame mate mateIn1 oneMove,1,frozen_processed_sample,https://lichess.org/game/nDDQdJMV#77
+rvXRA,1264,1200-1299,92,310,capturingDefender;hangingPiece,advantage capturingDefender endgame hangingPiece short,2,frozen_processed_sample,https://lichess.org/game/QibJn2NB#77
+19baC,1272,1200-1299,89,440,advancedPawn;defensiveMove;quietMove;zugzwang,advancedPawn crushing defensiveMove endgame pawnEndgame promotion quietMove veryLong zugzwang,7,frozen_processed_sample,https://lichess.org/game/Xw4VyrXg/black#114
+6dUc2,1287,1200-1299,93,2346,discoveredCheck;doubleCheck;epauletteMate,discoveredCheck doubleCheck epauletteMate master mate mateIn1 middlegame oneMove,1,frozen_processed_sample,https://lichess.org/game/nARgxANj/black#36
+HYUGm,1288,1200-1299,96,9106,discoveredAttack;discoveredCheck;morphysMate,discoveredAttack discoveredCheck mate mateIn1 middlegame morphysMate oneMove,1,frozen_processed_sample,https://lichess.org/game/RdvY6ran/black#38
+gc4Q2,1292,1200-1299,98,15823,swallowstailMate,mate mateIn2 middlegame short swallowstailMate,2,frozen_processed_sample,https://lichess.org/game/2OrVYzgY/black#24
+XJbJY,1299,1200-1299,85,542,fork;trappedPiece,crushing fork middlegame short trappedPiece,2,frozen_processed_sample,https://lichess.org/game/ltoyHV9R/black#46
+FFdmF,1312,1300-1399,100,1131,backRankMate;xRayAttack,backRankMate endgame mate mateIn2 short xRayAttack,2,frozen_processed_sample,https://lichess.org/game/gmGaAHCX#49
+hb3UR,1334,1300-1399,94,885,operaMate;pillsburysMate,endgame mate mateIn2 operaMate pillsburysMate short,2,frozen_processed_sample,https://lichess.org/game/hJZ29tcI#69
+z9kR3,1345,1300-1399,92,4781,fork;interference,crushing endgame fork interference short,2,frozen_processed_sample,https://lichess.org/game/bsH8OQP3/black#62
+TBx9v,1364,1300-1399,85,1390,bodenMate;sacrifice,bodenMate mate mateIn2 middlegame queensideAttack sacrifice short,2,frozen_processed_sample,https://lichess.org/game/s0Bi2lrj#43
+0Ozx4,1370,1300-1399,96,30536,triangleMate,endgame mate mateIn2 short triangleMate,2,frozen_processed_sample,https://lichess.org/game/yExzM8LZ/black#66
+d1VYT,1383,1300-1399,91,343,anastasiaMate;attraction;sacrifice,anastasiaMate attraction mate mateIn2 middlegame sacrifice short,2,frozen_processed_sample,https://lichess.org/game/ln56e3ri/black#76
+GZuqJ,1388,1300-1399,84,1227,discoveredCheck;doubleCheck;sacrifice;smotheredMate,discoveredCheck doubleCheck endgame long mate mateIn3 sacrifice smotheredMate,3,frozen_processed_sample,https://lichess.org/game/LLZPUyGR#65
+mDg3w,1390,1300-1399,97,5290,balestraMate,balestraMate endgame mate mateIn2 short,2,frozen_processed_sample,https://lichess.org/game/rf0xeWap/black#48
+v2p3l,1399,1300-1399,93,2769,vukovicMate,mate mateIn2 middlegame short vukovicMate,2,frozen_processed_sample,https://lichess.org/game/GsJsPfaU#63
+h7qYX,1401,1400-1499,96,20946,anastasiaMate;attraction;sacrifice,anastasiaMate attraction kingsideAttack long mate mateIn3 middlegame sacrifice,3,frozen_processed_sample,https://lichess.org/game/TykTdwRM/black#48
+lmuqB,1402,1400-1499,96,3103,pin;smotheredMate,mate mateIn1 oneMove opening pin smotheredMate,1,frozen_processed_sample,https://lichess.org/game/dL7FY2mZ/black#22
+cfG3b,1415,1400-1499,93,1530,attraction;capturingDefender;deflection;fork;sacrifice,advantage attraction capturingDefender deflection fork long middlegame sacrifice,3,frozen_processed_sample,https://lichess.org/game/eyl4MggM#51
+qkfU8,1430,1400-1499,90,3191,discoveredCheck;doubleCheck;epauletteMate,discoveredCheck doubleCheck epauletteMate mate mateIn1 middlegame oneMove,1,frozen_processed_sample,https://lichess.org/game/qBvNUEKC/black#54
+JieJp,1436,1400-1499,87,1510,attackingF2F7,attackingF2F7 master masterVsMaster mate mateIn1 middlegame oneMove,1,frozen_processed_sample,https://lichess.org/game/HJCMopzg#19
+tGhqk,1466,1400-1499,84,389,backRankMate;sacrifice,backRankMate endgame mate mateIn2 sacrifice short,2,frozen_processed_sample,https://lichess.org/game/OKFwU5vX#73
+CFI6f,1488,1400-1499,87,325,arabianMate;deflection;sacrifice,arabianMate deflection kingsideAttack mate mateIn2 middlegame sacrifice short,2,frozen_processed_sample,https://lichess.org/game/DN0uJ23y#51
+BfsGy,1489,1400-1499,89,2943,advancedPawn;clearance;defensiveMove,advancedPawn clearance crushing defensiveMove endgame master short,2,frozen_processed_sample,https://lichess.org/game/GHoIfvb6#119
+4gkQI,1502,1500-1599,87,2128,morphysMate,master masterVsMaster mate mateIn1 middlegame morphysMate oneMove,1,frozen_processed_sample,https://lichess.org/game/kmLlbTDU#71
+jVmY7,1514,1500-1599,93,1341,arabianMate;clearance;sacrifice,arabianMate clearance mate mateIn2 middlegame sacrifice short,2,frozen_processed_sample,https://lichess.org/game/NOCmZmb2#61
+mxJbc,1560,1500-1599,85,197,hookMate;pillsburysMate,endgame hookMate mate mateIn2 pillsburysMate short,2,frozen_processed_sample,https://lichess.org/game/p4J8mco9/black#90
+8dE2v,1574,1500-1599,97,12419,advancedPawn;deflection;discoveredAttack;discoveredCheck;skewer,advancedPawn crushing deflection discoveredAttack discoveredCheck endgame short skewer,2,frozen_processed_sample,https://lichess.org/game/bjUoyebB#89
+uhNFy,1578,1500-1599,85,349,pin;swallowstailMate,mate mateIn1 middlegame oneMove pin swallowstailMate,1,frozen_processed_sample,https://lichess.org/game/8W5ZuluP#51
+QygaR,1585,1500-1599,97,5707,cornerMate,cornerMate endgame mate mateIn1 oneMove,1,frozen_processed_sample,https://lichess.org/game/24TouDor#59
+Lc7Nz,1586,1500-1599,86,1811,backRankMate;sacrifice;xRayAttack,backRankMate mate mateIn2 middlegame sacrifice short xRayAttack,2,frozen_processed_sample,https://lichess.org/game/TfNG0uD7/black#36
+bQ1lL,1586,1500-1599,87,1023,attraction;capturingDefender;intermezzo,advantage attraction capturingDefender intermezzo middlegame short,2,frozen_processed_sample,https://lichess.org/game/9Ah0CEgE/black#48
+NCdOJ,1596,1500-1599,89,418,balestraMate,balestraMate endgame mate mateIn2 short,2,frozen_processed_sample,https://lichess.org/game/fOjxZvBq#83
+qnEFk,1601,1600-1699,92,2030,discoveredAttack;discoveredCheck;morphysMate,discoveredAttack discoveredCheck endgame mate mateIn1 morphysMate oneMove,1,frozen_processed_sample,https://lichess.org/game/brQFGBKu#61
+mzX1m,1617,1600-1699,91,28974,pin;smotheredMate,mate mateIn1 middlegame oneMove pin smotheredMate,1,frozen_processed_sample,https://lichess.org/game/7WwjVtIe#51
+MCINy,1620,1600-1699,89,1691,blindSwineMate;sacrifice,blindSwineMate kingsideAttack long mate mateIn3 middlegame sacrifice,3,frozen_processed_sample,https://lichess.org/game/A9DYjzNX/black#50
+gnvhd,1624,1600-1699,94,428,attraction;deflection;exposedKing;fork;pin,attraction crushing deflection endgame exposedKing fork long pin,3,frozen_processed_sample,https://lichess.org/game/ZziEUI7R#75
+00j1r,1627,1600-1699,88,4961,dovetailMate,dovetailMate endgame mate mateIn1 oneMove,1,raw_archive_supplement,https://lichess.org/game/2Nj3D5mV/black#74
+796xZ,1631,1600-1699,89,129,discoveredAttack;discoveredCheck;intermezzo;sacrifice;skewer,crushing discoveredAttack discoveredCheck endgame intermezzo sacrifice skewer veryLong,4,frozen_processed_sample,https://lichess.org/game/cYdtyjOI/black#54
+zUW4j,1648,1600-1699,97,6437,dovetailMate,dovetailMate endgame long mate mateIn3,3,frozen_processed_sample,https://lichess.org/game/MoDBbCyK/black#80
+1F4IB,1672,1600-1699,90,1164,balestraMate,balestraMate endgame mate mateIn2 short,2,frozen_processed_sample,https://lichess.org/game/UFKhJEPu#77
+CEiuh,1674,1600-1699,91,848,discoveredAttack;killBoxMate,discoveredAttack killBoxMate mate mateIn2 middlegame short,2,frozen_processed_sample,https://lichess.org/game/vlrHmWxE/black#58
+1tk1G,1694,1600-1699,94,627,collinearMove;discoveredAttack,advantage collinearMove discoveredAttack endgame short,2,frozen_processed_sample,https://lichess.org/game/7LzIUQuM#61
+01QgQ,1698,1600-1699,97,4072,dovetailMate,dovetailMate endgame mate mateIn2 short,2,raw_archive_supplement,https://lichess.org/game/xBcvuwZY/black#82
+0InvA,1720,1700-1799,90,5503,killBoxMate,killBoxMate mate mateIn1 middlegame oneMove,1,frozen_processed_sample,https://lichess.org/game/f6UkAYHp#55
+00VIe,1722,1700-1799,94,22719,vukovicMate,endgame mate mateIn1 oneMove vukovicMate,1,raw_archive_supplement,https://lichess.org/game/ugqyRWZm#119
+DWLW2,1734,1700-1799,94,2599,interference;quietMove,advantage interference middlegame quietMove short,2,frozen_processed_sample,https://lichess.org/game/zDiUpCp2#37
+J4Nqy,1738,1700-1799,88,711,collinearMove;pin,collinearMove crushing middlegame pin short,2,frozen_processed_sample,https://lichess.org/game/6bWqt4BI#39
+4VNjP,1749,1700-1799,91,4837,cornerMate,cornerMate mate mateIn1 middlegame oneMove,1,frozen_processed_sample,https://lichess.org/game/o1sLVwdl#45
+1aeiR,1766,1700-1799,96,2469,trappedPiece,advantage middlegame short trappedPiece,2,frozen_processed_sample,https://lichess.org/game/xo2bBDl9/black#26
+sqj9m,1783,1700-1799,95,14825,fork;hangingPiece;intermezzo,crushing fork hangingPiece intermezzo middlegame short,2,frozen_processed_sample,https://lichess.org/game/9erjSGwU/black#54
+jGIP2,1824,1800-1899,95,18567,attraction;exposedKing;fork;pin;sacrifice,advantage attraction exposedKing fork long middlegame pin sacrifice,3,frozen_processed_sample,https://lichess.org/game/jbjeq9xe#43
+5MC0D,1827,1800-1899,93,1600,clearance;pillsburysMate;sacrifice,clearance mate mateIn2 middlegame pillsburysMate sacrifice short,2,frozen_processed_sample,https://lichess.org/game/uxTkDWNJ/black#42
+xbsuF,1832,1800-1899,94,1296,quietMove;zugzwang,crushing endgame pawnEndgame quietMove short zugzwang,2,frozen_processed_sample,https://lichess.org/game/dYcIrGHW/black#74
+cYgRk,1840,1800-1899,83,745,epauletteMate;operaMate;sacrifice,epauletteMate mate mateIn2 middlegame operaMate queensideAttack sacrifice short,2,frozen_processed_sample,https://lichess.org/game/jUAPsbXJ/black#48
+0SvIf,1848,1800-1899,87,282,hookMate;sacrifice,hookMate mate mateIn2 middlegame sacrifice short,2,frozen_processed_sample,https://lichess.org/game/aKMzlIbb/black#64
+4y1JA,1852,1800-1899,92,3885,attackingF2F7;fork;sacrifice;trappedPiece,attackingF2F7 crushing fork long opening sacrifice trappedPiece,3,frozen_processed_sample,https://lichess.org/game/Uq65mnH2/black#10
+2Ca2S,1856,1800-1899,95,4075,swallowstailMate,endgame mate mateIn2 queenEndgame short swallowstailMate,2,frozen_processed_sample,https://lichess.org/game/fCfQ6Qk2#91
+5Vmd5,1857,1800-1899,82,438,killBoxMate,endgame killBoxMate mate mateIn2 short,2,frozen_processed_sample,https://lichess.org/game/UwzENtZn/black#58
+l4ql2,1863,1800-1899,96,3412,deflection;operaMate;vukovicMate,deflection endgame long mate mateIn3 operaMate vukovicMate,3,frozen_processed_sample,https://lichess.org/game/lBau6jJr/black#68
+GJHyR,1890,1800-1899,90,1974,triangleMate,endgame master mate mateIn1 oneMove triangleMate,1,frozen_processed_sample,https://lichess.org/game/mskXlVTo/black#94
+05Kk4,1914,1900-1999,94,9831,bodenMate;sacrifice,bodenMate mate mateIn2 middlegame queensideAttack sacrifice short,2,raw_archive_supplement,https://lichess.org/game/4haYPkvo#31
+nK9hE,1943,1900-1999,91,830,interference;skewer,crushing endgame interference long skewer,3,frozen_processed_sample,https://lichess.org/game/bZjrA1Ax#57
+G0s73,1945,1900-1999,94,3611,defensiveMove;hangingPiece;zugzwang,crushing defensiveMove endgame hangingPiece long zugzwang,3,frozen_processed_sample,https://lichess.org/game/gdIkrgam#137
+YiDdC,1978,1900-1999,95,5083,collinearMove;discoveredAttack;discoveredCheck;exposedKing;pin,collinearMove crushing discoveredAttack discoveredCheck exposedKing long middlegame pin,3,frozen_processed_sample,https://lichess.org/game/5Sk4EPcZ#81
+yLLct,1979,1900-1999,89,290,blindSwineMate;sacrifice,blindSwineMate mate mateIn5 middlegame sacrifice veryLong,6,frozen_processed_sample,https://lichess.org/game/b5xikr1z#35
+g2YXQ,1991,1900-1999,92,3185,clearance;operaMate;sacrifice;xRayAttack,clearance kingsideAttack mate mateIn4 middlegame operaMate sacrifice veryLong xRayAttack,4,frozen_processed_sample,https://lichess.org/game/Pl4yqNn5/black#52

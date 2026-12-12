@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+stockfish/
+stockfish-windows-x86-64-universal.zip

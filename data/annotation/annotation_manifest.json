@@ -1,0 +1,138 @@
+{
+  "all_tactics_meet_minimum": true,
+  "annotation_progress": {
+    "completed_positions": 105,
+    "review_status_counts": {
+      "no_supported_tactic": 5,
+      "pending": 47,
+      "reviewed": 33,
+      "weak_auto_labeled": 67
+    },
+    "total_positions": 152,
+    "updated_at_utc": "2026-12-12T05:38:29.690216+00:00"
+  },
+  "annotation_semantics": {
+    "cli_display_defaults": {
+      "puzzle_move_count_visible": true,
+      "puzzle_tactic_tags_visible": true
+    },
+    "editable_fields": {
+      "review_status": [
+        "pending",
+        "weak_auto_labeled",
+        "reviewed",
+        "no_supported_tactic",
+        "uncertain"
+      ],
+      "reviewed_tactics": "semicolon-separated target labels; multiple labels allowed"
+    },
+    "mate_only_puzzle_policy": "When every target tag in a puzzle is a mate-pattern tag (theme names ending in Mate), assign every such tag to every solver position. Mark pending or changed rows weak_auto_labeled; preserve already reviewed rows only when their labels exactly match the full puzzle tag set.",
+    "position_fen": "after the opponent setup move and before the solver move",
+    "puzzle_move_count": "Number of UCI move tokens in the complete puzzle line, including the opponent setup move and all subsequent solver and opponent moves.",
+    "puzzle_tactic_tags_context_only": "Puzzle source tags are context only except where documented weak propagation policies copy them to positions. Single-position all-tags and mate-only policies take precedence; other multi-tag labels are not propagated unless covered by a specific policy.",
+    "single_position_all_tags_policy": "When a puzzle has exactly one solver position, assign all of its target tactic tags to that position and mark it weak_auto_labeled. This policy takes precedence over other propagation rules; keep an already reviewed row reviewed only if its existing labels exactly match all target tags.",
+    "single_tactic_puzzle_policy": "For puzzles with exactly one target tactic tag and multiple solver positions, copy that tag weakly to all positions.",
+    "source_solution_move": "included as context for the position annotation; it is not an independent best-move claim",
+    "two_position_attraction_sacrifice_mate_policy": "For puzzles with exactly two solver positions and exactly three target tags (attraction, sacrifice, and one mate-pattern tag), assign all three tags to position 1 and only the mate-pattern tag to position 2. This specific policy overrides the broader sacrifice-plus-mate policy; automatically assigned rows are weak_auto_labeled.",
+    "two_position_sacrifice_mate_policy": "For other puzzles with exactly two solver positions, sacrifice, and one or more mate-pattern tags, copy all mate-pattern tags to both positions and add sacrifice to position 1. Mark generated rows weak_auto_labeled; preserve reviewed rows unless overridden by the specific attraction-plus-sacrifice-plus-mate policy.",
+    "unit": "one row per solver-decision position before the listed solution move"
+  },
+  "artifacts": {
+    "selected_puzzles.csv": {
+      "bytes": 13500,
+      "path": "data\\annotation\\selected_puzzles.csv",
+      "sha256": "bb546b0ccd6246db7f8cf939a7f287df3f955299605e198ad12e5b3289ea2ca3"
+    },
+    "solver_position_annotations.csv": {
+      "bytes": 46750,
+      "path": "data\\annotation\\solver_position_annotations.csv",
+      "sha256": "6f07f65684e05c9c0cee0abbeb7204af5a76186839c8cb1f06d07f1ad253bbf1"
+    },
+    "supplemental_raw_puzzles.csv": {
+      "bytes": 853,
+      "path": "data\\annotation\\supplemental_raw_puzzles.csv",
+      "sha256": "59ac152e3ad215b9c5a3791a334e5ab33c89a6bce2181caae54d0a7e8ae08903"
+    },
+    "tactic_coverage.csv": {
+      "bytes": 1760,
+      "path": "data\\annotation\\tactic_coverage.csv",
+      "sha256": "cf530bf90f4a79a725c62873066775130540e7bc32be0095b1b8421d508eee86"
+    }
+  },
+  "generated_at_utc": "2026-12-12T04:09:34.671690+00:00",
+  "minimum_puzzles_per_tactic": 3,
+  "seed": 1800,
+  "selected_puzzle_count": 74,
+  "selected_puzzles_by_rating_band": {
+    "1200-1299": 14,
+    "1300-1399": 9,
+    "1400-1499": 8,
+    "1500-1599": 9,
+    "1600-1699": 11,
+    "1700-1799": 7,
+    "1800-1899": 10,
+    "1900-1999": 6
+  },
+  "selected_puzzles_by_source": {
+    "frozen_processed_sample": 70,
+    "raw_archive_supplement": 4
+  },
+  "solver_position_count": 152,
+  "source_provenance": {
+    "puzzle_source_records": [
+      {
+        "bytes": 311006374,
+        "bytes_hashed": 311006374,
+        "hash_scope": "full",
+        "path": "D:\\chess_data\\raw\\lichess_db_puzzle.csv.zst",
+        "sha256": "5ca83388981ff2f480ebc2e18f532bef820ec89312ec0583cd5c19a9d52ef12a"
+      }
+    ]
+  },
+  "supplemental_raw_puzzle_count": 4,
+  "supplemental_source_path": "D:\\chess_data\\raw\\lichess_db_puzzle.csv.zst",
+  "tactic_coverage": {
+    "advancedPawn": 3,
+    "anastasiaMate": 3,
+    "arabianMate": 3,
+    "attackingF2F7": 3,
+    "attraction": 7,
+    "backRankMate": 3,
+    "balestraMate": 3,
+    "blindSwineMate": 3,
+    "bodenMate": 3,
+    "capturingDefender": 3,
+    "clearance": 4,
+    "collinearMove": 3,
+    "cornerMate": 3,
+    "defensiveMove": 3,
+    "deflection": 5,
+    "discoveredAttack": 7,
+    "discoveredCheck": 8,
+    "doubleCheck": 3,
+    "dovetailMate": 3,
+    "epauletteMate": 3,
+    "exposedKing": 3,
+    "fork": 7,
+    "hangingPiece": 3,
+    "hookMate": 3,
+    "interference": 3,
+    "intermezzo": 3,
+    "killBoxMate": 3,
+    "morphysMate": 3,
+    "operaMate": 4,
+    "pillsburysMate": 3,
+    "pin": 7,
+    "quietMove": 3,
+    "sacrifice": 21,
+    "skewer": 3,
+    "smotheredMate": 3,
+    "swallowstailMate": 3,
+    "trappedPiece": 3,
+    "triangleMate": 3,
+    "vukovicMate": 3,
+    "xRayAttack": 3,
+    "zugzwang": 3
+  },
+  "target_tactic_count": 41
+}

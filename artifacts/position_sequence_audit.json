@@ -1,0 +1,561 @@
+{
+  "generated_at_utc": "2026-12-12T02:33:14.826839+00:00",
+  "schema_version": "phase2-v1",
+  "database": "data\\processed\\project.sqlite",
+  "split": {
+    "seed": 1800,
+    "heldout_fraction_target": 0.2,
+    "grouping_rule": [
+      "all rows for a puzzle stay together",
+      "puzzles sharing normalized source_game_key are unioned",
+      "puzzles sharing position_key are unioned"
+    ],
+    "assignment_rule": "deterministic greedy group allocation; target-label groups are present in training; heldout label coverage is preferred where independent groups permit; additional groups are accepted when they reduce normalized per-band heldout-count deviation; not guaranteed globally optimal",
+    "train_puzzles": 6400,
+    "heldout_puzzles": 1600,
+    "heldout_unseen_tactic_labels": [],
+    "tactic_labels_missing_from_training": [],
+    "tactic_labels_absent_from_sample": []
+  },
+  "grouping": {
+    "groups": 7999,
+    "largest_group_puzzles": 2,
+    "median_group_puzzles": 1,
+    "groups_linked_by_source_game": 0,
+    "groups_linked_by_duplicate_position": 1
+  },
+  "sequence_coverage": {
+    "puzzles": 8000,
+    "position_states": 39398,
+    "solver_positions": 19699,
+    "weak_tactic_links": 19075,
+    "sequence_errors": 0,
+    "empty_tactic_set": 3157,
+    "target_count_exceeds_solver_positions": 162,
+    "exact_set_eligible": 4681
+  },
+  "partition_stats": {
+    "by_puzzle_rating_band": {
+      "1200-1299": {
+        "total": 1000,
+        "train": 800,
+        "heldout": 200,
+        "heldout_fraction": 0.2
+      },
+      "1300-1399": {
+        "total": 1000,
+        "train": 800,
+        "heldout": 200,
+        "heldout_fraction": 0.2
+      },
+      "1400-1499": {
+        "total": 1000,
+        "train": 800,
+        "heldout": 200,
+        "heldout_fraction": 0.2
+      },
+      "1500-1599": {
+        "total": 1000,
+        "train": 800,
+        "heldout": 200,
+        "heldout_fraction": 0.2
+      },
+      "1600-1699": {
+        "total": 1000,
+        "train": 800,
+        "heldout": 200,
+        "heldout_fraction": 0.2
+      },
+      "1700-1799": {
+        "total": 1000,
+        "train": 800,
+        "heldout": 200,
+        "heldout_fraction": 0.2
+      },
+      "1800-1899": {
+        "total": 1000,
+        "train": 800,
+        "heldout": 200,
+        "heldout_fraction": 0.2
+      },
+      "1900-1999": {
+        "total": 1000,
+        "train": 800,
+        "heldout": 200,
+        "heldout_fraction": 0.2
+      }
+    },
+    "by_partition": {
+      "train": {
+        "puzzles_exact_set_eligible": 3752,
+        "puzzles_empty_tactic_set": 2518,
+        "puzzles_not_exact_set_evaluable": 130
+      },
+      "heldout": {
+        "puzzles_exact_set_eligible": 929,
+        "puzzles_empty_tactic_set": 639,
+        "puzzles_not_exact_set_evaluable": 32
+      }
+    },
+    "by_tactic": {
+      "advancedPawn": {
+        "puzzles": 573,
+        "groups": 573,
+        "train_puzzles": 457,
+        "heldout_puzzles": 116,
+        "train_groups": 457,
+        "heldout_groups": 116,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "anastasiaMate": {
+        "puzzles": 10,
+        "groups": 10,
+        "train_puzzles": 8,
+        "heldout_puzzles": 2,
+        "train_groups": 8,
+        "heldout_groups": 2,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "arabianMate": {
+        "puzzles": 5,
+        "groups": 5,
+        "train_puzzles": 3,
+        "heldout_puzzles": 2,
+        "train_groups": 3,
+        "heldout_groups": 2,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "attackingF2F7": {
+        "puzzles": 54,
+        "groups": 54,
+        "train_puzzles": 38,
+        "heldout_puzzles": 16,
+        "train_groups": 38,
+        "heldout_groups": 16,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "attraction": {
+        "puzzles": 460,
+        "groups": 460,
+        "train_puzzles": 365,
+        "heldout_puzzles": 95,
+        "train_groups": 365,
+        "heldout_groups": 95,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "backRankMate": {
+        "puzzles": 51,
+        "groups": 51,
+        "train_puzzles": 43,
+        "heldout_puzzles": 8,
+        "train_groups": 43,
+        "heldout_groups": 8,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "balestraMate": {
+        "puzzles": 3,
+        "groups": 3,
+        "train_puzzles": 2,
+        "heldout_puzzles": 1,
+        "train_groups": 2,
+        "heldout_groups": 1,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "blindSwineMate": {
+        "puzzles": 3,
+        "groups": 3,
+        "train_puzzles": 1,
+        "heldout_puzzles": 2,
+        "train_groups": 1,
+        "heldout_groups": 2,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "bodenMate": {
+        "puzzles": 2,
+        "groups": 2,
+        "train_puzzles": 1,
+        "heldout_puzzles": 1,
+        "train_groups": 1,
+        "heldout_groups": 1,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "capturingDefender": {
+        "puzzles": 87,
+        "groups": 87,
+        "train_puzzles": 69,
+        "heldout_puzzles": 18,
+        "train_groups": 69,
+        "heldout_groups": 18,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "clearance": {
+        "puzzles": 110,
+        "groups": 110,
+        "train_puzzles": 91,
+        "heldout_puzzles": 19,
+        "train_groups": 91,
+        "heldout_groups": 19,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "collinearMove": {
+        "puzzles": 10,
+        "groups": 10,
+        "train_puzzles": 8,
+        "heldout_puzzles": 2,
+        "train_groups": 8,
+        "heldout_groups": 2,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "cornerMate": {
+        "puzzles": 12,
+        "groups": 12,
+        "train_puzzles": 8,
+        "heldout_puzzles": 4,
+        "train_groups": 8,
+        "heldout_groups": 4,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "defensiveMove": {
+        "puzzles": 458,
+        "groups": 458,
+        "train_puzzles": 377,
+        "heldout_puzzles": 81,
+        "train_groups": 377,
+        "heldout_groups": 81,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "deflection": {
+        "puzzles": 474,
+        "groups": 474,
+        "train_puzzles": 374,
+        "heldout_puzzles": 100,
+        "train_groups": 374,
+        "heldout_groups": 100,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "discoveredAttack": {
+        "puzzles": 463,
+        "groups": 463,
+        "train_puzzles": 364,
+        "heldout_puzzles": 99,
+        "train_groups": 364,
+        "heldout_groups": 99,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "discoveredCheck": {
+        "puzzles": 172,
+        "groups": 172,
+        "train_puzzles": 136,
+        "heldout_puzzles": 36,
+        "train_groups": 136,
+        "heldout_groups": 36,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "doubleCheck": {
+        "puzzles": 58,
+        "groups": 58,
+        "train_puzzles": 48,
+        "heldout_puzzles": 10,
+        "train_groups": 48,
+        "heldout_groups": 10,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "dovetailMate": {
+        "puzzles": 1,
+        "groups": 1,
+        "train_puzzles": 1,
+        "heldout_puzzles": 0,
+        "train_groups": 1,
+        "heldout_groups": 0,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": false
+      },
+      "epauletteMate": {
+        "puzzles": 27,
+        "groups": 27,
+        "train_puzzles": 22,
+        "heldout_puzzles": 5,
+        "train_groups": 22,
+        "heldout_groups": 5,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "exposedKing": {
+        "puzzles": 291,
+        "groups": 291,
+        "train_puzzles": 225,
+        "heldout_puzzles": 66,
+        "train_groups": 225,
+        "heldout_groups": 66,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "fork": {
+        "puzzles": 1063,
+        "groups": 1063,
+        "train_puzzles": 854,
+        "heldout_puzzles": 209,
+        "train_groups": 854,
+        "heldout_groups": 209,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "hangingPiece": {
+        "puzzles": 262,
+        "groups": 262,
+        "train_puzzles": 216,
+        "heldout_puzzles": 46,
+        "train_groups": 216,
+        "heldout_groups": 46,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "hookMate": {
+        "puzzles": 13,
+        "groups": 13,
+        "train_puzzles": 10,
+        "heldout_puzzles": 3,
+        "train_groups": 10,
+        "heldout_groups": 3,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "interference": {
+        "puzzles": 47,
+        "groups": 47,
+        "train_puzzles": 36,
+        "heldout_puzzles": 11,
+        "train_groups": 36,
+        "heldout_groups": 11,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "intermezzo": {
+        "puzzles": 127,
+        "groups": 127,
+        "train_puzzles": 108,
+        "heldout_puzzles": 19,
+        "train_groups": 108,
+        "heldout_groups": 19,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "killBoxMate": {
+        "puzzles": 7,
+        "groups": 7,
+        "train_puzzles": 6,
+        "heldout_puzzles": 1,
+        "train_groups": 6,
+        "heldout_groups": 1,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "morphysMate": {
+        "puzzles": 10,
+        "groups": 10,
+        "train_puzzles": 7,
+        "heldout_puzzles": 3,
+        "train_groups": 7,
+        "heldout_groups": 3,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "operaMate": {
+        "puzzles": 60,
+        "groups": 60,
+        "train_puzzles": 47,
+        "heldout_puzzles": 13,
+        "train_groups": 47,
+        "heldout_groups": 13,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "pillsburysMate": {
+        "puzzles": 34,
+        "groups": 34,
+        "train_puzzles": 29,
+        "heldout_puzzles": 5,
+        "train_groups": 29,
+        "heldout_groups": 5,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "pin": {
+        "puzzles": 641,
+        "groups": 641,
+        "train_puzzles": 532,
+        "heldout_puzzles": 109,
+        "train_groups": 532,
+        "heldout_groups": 109,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "quietMove": {
+        "puzzles": 262,
+        "groups": 262,
+        "train_puzzles": 211,
+        "heldout_puzzles": 51,
+        "train_groups": 211,
+        "heldout_groups": 51,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "sacrifice": {
+        "puzzles": 720,
+        "groups": 720,
+        "train_puzzles": 574,
+        "heldout_puzzles": 146,
+        "train_groups": 574,
+        "heldout_groups": 146,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "skewer": {
+        "puzzles": 170,
+        "groups": 170,
+        "train_puzzles": 132,
+        "heldout_puzzles": 38,
+        "train_groups": 132,
+        "heldout_groups": 38,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "smotheredMate": {
+        "puzzles": 18,
+        "groups": 18,
+        "train_puzzles": 13,
+        "heldout_puzzles": 5,
+        "train_groups": 13,
+        "heldout_groups": 5,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "swallowstailMate": {
+        "puzzles": 4,
+        "groups": 4,
+        "train_puzzles": 3,
+        "heldout_puzzles": 1,
+        "train_groups": 3,
+        "heldout_groups": 1,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "trappedPiece": {
+        "puzzles": 165,
+        "groups": 165,
+        "train_puzzles": 127,
+        "heldout_puzzles": 38,
+        "train_groups": 127,
+        "heldout_groups": 38,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "triangleMate": {
+        "puzzles": 9,
+        "groups": 9,
+        "train_puzzles": 6,
+        "heldout_puzzles": 3,
+        "train_groups": 6,
+        "heldout_groups": 3,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "vukovicMate": {
+        "puzzles": 2,
+        "groups": 2,
+        "train_puzzles": 1,
+        "heldout_puzzles": 1,
+        "train_groups": 1,
+        "heldout_groups": 1,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "xRayAttack": {
+        "puzzles": 40,
+        "groups": 40,
+        "train_puzzles": 27,
+        "heldout_puzzles": 13,
+        "train_groups": 27,
+        "heldout_groups": 13,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      },
+      "zugzwang": {
+        "puzzles": 91,
+        "groups": 91,
+        "train_puzzles": 71,
+        "heldout_puzzles": 20,
+        "train_groups": 71,
+        "heldout_groups": 20,
+        "present_in_training": true,
+        "heldout_unseen_in_training": false,
+        "heldout_evaluable": true
+      }
+    }
+  },
+  "limitations": [
+    "Tactic targets remain puzzle-level weak supervision, not verified local position labels.",
+    "Labels with support in only one indivisible group are kept in training and have no held-out estimate.",
+    "Exact 80/20 proportions can deviate because related puzzles are not split across partitions.",
+    "The deterministic greedy allocation is a heuristic and is not guaranteed to find a globally optimal per-band balance.",
+    "The source-game grouping key is normalized from GameUrl; it is a grouping aid, not proof of game identity."
+  ]
+}

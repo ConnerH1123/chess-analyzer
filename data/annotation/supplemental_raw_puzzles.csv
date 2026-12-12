@@ -1,0 +1,5 @@
+PuzzleId,FEN,Moves,Rating,RatingDeviation,Popularity,NbPlays,Themes,GameUrl,OpeningTags,DailyDate
+00VIe,8/8/8/P6p/8/2RnkN2/r7/3K4 w - - 1 60,f3e1 a2d2,1722,82,94,22719,endgame mate mateIn1 oneMove vukovicMate,https://lichess.org/game/ugqyRWZm#119,,
+00j1r,8/2rkb3/1p6/6P1/5q2/3R4/Q1P1K3/8 b - - 4 37,d7c6 a2d5,1627,80,88,4961,dovetailMate endgame mate mateIn1 oneMove,https://lichess.org/game/2Nj3D5mV/black#74,,
+01QgQ,r1qk4/pp4Q1/2p1p3/4Pp1B/7P/6P1/P5K1/8 b - - 4 41,c6c5 g7f8 d8c7 f8d6,1698,76,97,4072,dovetailMate endgame mate mateIn2 short,https://lichess.org/game/xBcvuwZY/black#82,,
+05Kk4,1k1r3r/pp1nbpp1/2p1pn1p/q4b2/3P4/1BP1BN1P/PP2QPP1/1NKR3R w - - 1 16,b1d2 a5c3 b2c3 e7a3,1914,83,94,9831,bodenMate mate mateIn2 middlegame queensideAttack sacrifice short,https://lichess.org/game/4haYPkvo#31,Caro-Kann_Defense Caro-Kann_Defense_Main_Line,

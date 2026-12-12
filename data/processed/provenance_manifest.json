@@ -1,0 +1,158 @@
+{
+  "acquisitions": [
+    {
+      "bytes": 311006374,
+      "path": "D:\\chess_data\\raw\\lichess_db_puzzle.csv.zst",
+      "status": "existing_source_preserved",
+      "url": "https://database.lichess.org/lichess_db_puzzle.csv.zst"
+    }
+  ],
+  "completion": {
+    "coverage_gaps": {
+      "games": [],
+      "puzzles": []
+    },
+    "elapsed_seconds": 2298.168,
+    "game_scan_complete": false,
+    "puzzle_scan_complete": true,
+    "status": "partial_scan_cap"
+  },
+  "counts": {
+    "game_moves": 66347,
+    "game_target_per_band": 125,
+    "games": 1000,
+    "games_by_player_rating_band": {
+      "1200-1299": 244,
+      "1300-1399": 247,
+      "1400-1499": 241,
+      "1500-1599": 266,
+      "1600-1699": 254,
+      "1700-1799": 258,
+      "1800-1899": 259,
+      "1900-1999": 231
+    },
+    "heldout_tactic_labels_unseen_in_training": 0,
+    "puzzle_opponent_reply_positions": 11699,
+    "puzzle_position_tactic_links": 19075,
+    "puzzle_positions": 39398,
+    "puzzle_sequence_errors": 0,
+    "puzzle_setup_positions": 8000,
+    "puzzle_solver_positions": 19699,
+    "puzzle_split_groups": 7999,
+    "puzzle_tactic_target_themes": 41,
+    "puzzle_target_per_band": 1000,
+    "puzzles": 8000,
+    "puzzles_by_rating_band": {
+      "1200-1299": 1000,
+      "1300-1399": 1000,
+      "1400-1499": 1000,
+      "1500-1599": 1000,
+      "1600-1699": 1000,
+      "1700-1799": 1000,
+      "1800-1899": 1000,
+      "1900-1999": 1000
+    },
+    "puzzles_empty_tactic_set": 3157,
+    "puzzles_exact_set_eligible": 4681,
+    "puzzles_heldout": 1600,
+    "puzzles_target_set_exceeds_solver_positions": 162,
+    "puzzles_train": 6400,
+    "puzzles_without_solver_positions": 0,
+    "sampled_games": 1000,
+    "sampled_puzzles": 8000,
+    "tactic_labels_absent_from_sample": 0,
+    "tactic_labels_missing_from_training": 0,
+    "theme_links": 35509
+  },
+  "filters": {
+    "game_both_elo": [
+      1200,
+      1999
+    ],
+    "min_plays": 10,
+    "min_popularity": 80,
+    "minimum_40_move_time_budget_seconds": 180,
+    "puzzle_rating": [
+      1200,
+      1999
+    ]
+  },
+  "game_scan": {
+    "compressed_bytes_scanned": 536883200,
+    "full_source_sha256_computed": false,
+    "games_scanned": 1642436,
+    "method": "seeded reservoir sampling stratified by each player's Elo band over scanned source prefix",
+    "qualifying_games": 698243,
+    "sample_scope": "source_prefix",
+    "scan_capped": true,
+    "scan_limit_mib": 512
+  },
+  "outputs": {
+    "games": "data\\frozen\\games.pgn",
+    "position_sequence_audit_json": "artifacts\\position_sequence_audit.json",
+    "position_sequence_audit_markdown": "artifacts\\position_sequence_audit.md",
+    "position_sequences": "data\\processed\\project.sqlite",
+    "puzzle_split": "data\\processed\\project.sqlite",
+    "puzzles": "data\\frozen\\puzzles.csv"
+  },
+  "phase4_tactic_detector": {
+    "artifacts": {
+      "heldout_position_scores": "artifacts/heldout_position_scores.csv",
+      "model": "artifacts/tactic_detector.joblib",
+      "report_json": "artifacts/tactic_detector_evaluation.json",
+      "report_markdown": "artifacts/tactic_detector_evaluation.md"
+    },
+    "baseline_exact_set_accuracy": 0.1279916753381894,
+    "heldout_structurally_ineligible_included": 32,
+    "heldout_tag_set_evaluable": 961,
+    "model_exact_set_accuracy": 0.11030176899063475,
+    "model_version": "phase4-sequence-multilabel-noisy-or-v3",
+    "optimizer_converged": true,
+    "optimizer_iterations": 301,
+    "position_labels": "none assigned during training; puzzle-level theme sets supervise sequence presence and do not verify local labels",
+    "position_prediction_threshold_percent": 75.0,
+    "seed": 1800,
+    "status": "complete",
+    "train_puzzles_eligible": 3882,
+    "training_structurally_ineligible_included": 130
+  },
+  "position_sequence_build": {
+    "position_rows": "one pre-move state per UCI move, role-tagged; solver decisions are the tactic inputs",
+    "schema_version": "phase2-v1",
+    "split_assignment": "deferred to grouped data audit; source-game and position keys are retained",
+    "weak_labels": "puzzle-level target themes linked to each solver-decision position and solution move"
+  },
+  "position_split": {
+    "assignment_rule": "deterministic greedy group allocation; target-label groups are present in training; heldout label coverage is preferred where independent groups permit; additional groups are accepted when they reduce normalized per-band heldout-count deviation; not guaranteed globally optimal",
+    "grouping": [
+      "all rows for a puzzle stay together",
+      "puzzles sharing normalized source_game_key are unioned",
+      "puzzles sharing position_key are unioned"
+    ],
+    "heldout_fraction_target": 0.2,
+    "heldout_puzzles": 1600,
+    "heldout_unseen_tactic_labels": [],
+    "seed": 1800,
+    "status": "complete",
+    "tactic_labels_absent_from_sample": [],
+    "tactic_labels_missing_from_training": [],
+    "train_puzzles": 6400
+  },
+  "seed": 1800,
+  "sources": [
+    {
+      "bytes": 311006374,
+      "bytes_hashed": 311006374,
+      "hash_scope": "full",
+      "path": "D:\\chess_data\\raw\\lichess_db_puzzle.csv.zst",
+      "sha256": "5ca83388981ff2f480ebc2e18f532bef820ec89312ec0583cd5c19a9d52ef12a"
+    },
+    {
+      "bytes": 30885485643,
+      "bytes_hashed": 536883200,
+      "hash_scope": "prefix",
+      "path": "D:\\chess_data\\raw\\lichess_db_standard_rated_2026-11.pgn.zst",
+      "sha256": "878bb2c052cc09c34146d65305b6ab27162af1970a39c19fb02e9ceee99c9fb5"
+    }
+  ]
+}

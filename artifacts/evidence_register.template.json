@@ -1,0 +1,19 @@
+{
+  "_file_purpose": "Template evidence register supporting reproducibility, backward/forward trace, and the evidence/reasoning rubric.",
+  "_expected_format_and_fill_in_guide": "Preserve this JSON structure. Replace TODO values with verified artifact metadata; include stable paths, hashes, source/transform links, and reviewer status.",
+  "project_version": "[TODO: version]",
+  "created_at": "[TODO: ISO-8601 timestamp]",
+  "artifacts": [
+    {
+      "artifact_id": "[TODO: stable ID]",
+      "path": "[TODO: repository-relative path]",
+      "sha256": "[TODO: hash]",
+      "purpose": "[TODO: claim or requirement supported]",
+      "inputs": ["[TODO: artifact IDs or immutable source IDs]"],
+      "transformation": "[TODO: script/version/parameters/seed]",
+      "outputs": ["[TODO: downstream artifact IDs]"],
+      "verification_status": "[TODO: unreviewed | personally verified | rejected]",
+      "reviewer_and_date": "[TODO]"
+    }
+  ]
+}
