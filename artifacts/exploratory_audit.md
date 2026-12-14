@@ -1,54 +1,54 @@
 # Exploratory Data Audit
 
-Generated: 2026-12-11T18:43:41.916360+00:00
+Generated: 2026-12-14T19:43:04.582234+00:00
 
 ## Sample and provenance summary
 
-- Puzzles audited: 5,000
+- Puzzles audited: 8,000
 - Games audited: 1,000
-- Game scan cap: 5000 MiB; capped: True
-- Matching games found in scanned prefix: 1,778,136
-- PGN source hash scope: prefix (5,243,000,000 of 30,885,485,643 bytes hashed)
+- Game scan cap: 512 MiB; capped: True
+- Matching games found in scanned prefix: 698,243
+- PGN source hash scope: prefix (536,883,200 of 30,885,485,643 bytes hashed)
 
 ## Puzzle audit
 
-- Rating min / median / max: 1800 / 1905.0 / 2000
-- All puzzle ratings in 1800–2000: True
-- Distinct themes: 68; theme links: 22,297 (multi-label)
-- DailyDate nonempty: 11/5,000; UTC date range: 2021-05-18 to 2026-05-05 (0 malformed)
+- Rating min / median / max: 1200 / 1599.5 / 1999
+- All puzzle ratings within requested range [1200, 1999]: True
+- Distinct themes: 72; theme links: 35,509 (multi-label)
+- DailyDate nonempty: 4/8,000; UTC date range: 2021-09-20 to 2026-09-19 (0 malformed)
 
 ### Focal theme counts
 
 | Theme | Puzzle rows tagged (% of sample) |
 |---|---:|
-| quietMove | 296 (5.9%) |
-| endgame | 2,289 (45.8%) |
-| defensiveMove | 477 (9.5%) |
+| quietMove | 262 (3.3%) |
+| endgame | 3,759 (47.0%) |
+| defensiveMove | 458 (5.7%) |
 
 ### Most frequent themes
 
 | Theme | Puzzle rows tagged |
 |---|---:|
-| middlegame | 2,498 |
-| crushing | 2,448 |
-| endgame | 2,289 |
-| short | 2,269 |
-| long | 2,060 |
-| advantage | 2,007 |
-| master | 746 |
-| veryLong | 581 |
-| fork | 564 |
-| sacrifice | 529 |
-| defensiveMove | 477 |
-| mate | 472 |
-| advancedPawn | 413 |
-| pin | 410 |
-| kingsideAttack | 337 |
-| discoveredAttack | 314 |
-| quietMove | 296 |
-| deflection | 286 |
-| attraction | 266 |
-| exposedKing | 260 |
+| short | 4,280 |
+| middlegame | 3,836 |
+| endgame | 3,759 |
+| crushing | 3,477 |
+| advantage | 2,923 |
+| long | 2,683 |
+| mate | 1,494 |
+| master | 1,079 |
+| fork | 1,063 |
+| mateIn2 | 779 |
+| sacrifice | 720 |
+| pin | 641 |
+| veryLong | 602 |
+| kingsideAttack | 582 |
+| advancedPawn | 573 |
+| deflection | 474 |
+| discoveredAttack | 463 |
+| attraction | 460 |
+| defensiveMove | 458 |
+| opening | 405 |
 
 ### Empty puzzle fields
 
@@ -63,16 +63,16 @@ Generated: 2026-12-11T18:43:41.916360+00:00
 | NbPlays | 0 |
 | Themes | 0 |
 | GameUrl | 0 |
-| OpeningTags | 4,041 |
-| DailyDate | 4,989 |
+| OpeningTags | 6,368 |
+| DailyDate | 7,996 |
 
 ## Game audit
 
-- White Elo min / median / max: 1100 / 1263.0 / 1400
-- Black Elo min / median / max: 1100 / 1261.0 / 1400
-- All available player ratings in 1100–1400 with both present: True
-- Valid dates: 1,000; unknown/invalid: 0; distinct days: 6
-- Observed date range: 2026-11-01 to 2026-11-06
+- White Elo min / median / max: 1200 / 1596.0 / 1998
+- Black Elo min / median / max: 1200 / 1608.0 / 1997
+- All available player ratings within requested range [1200, 1999] with both present: True
+- Valid dates: 1,000; unknown/invalid: 0; distinct days: 1
+- Observed date range: 2026-11-01 to 2026-11-01
 
 ### Missing game headers
 
@@ -90,16 +90,16 @@ Generated: 2026-12-11T18:43:41.916360+00:00
 
 | Time control | Games |
 |---|---:|
-| 600+0 | 233 |
-| 300+0 | 220 |
-| 180+0 | 203 |
-| 180+2 | 136 |
-| 300+3 | 109 |
-| 600+5 | 57 |
-| 900+10 | 15 |
-| 1800+0 | 5 |
+| 180+0 | 309 |
+| 600+0 | 212 |
+| 300+0 | 176 |
+| 180+2 | 132 |
+| 300+3 | 69 |
+| 600+5 | 47 |
+| 900+10 | 11 |
+| 1800+0 | 7 |
+| 1500+0 | 6 |
 | 900+0 | 4 |
-| 600+3 | 2 |
 
 ## Baseline interpretation and limitations
 

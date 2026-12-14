@@ -1,5 +1,5 @@
 {
-  "audit_timestamp_utc": "2026-12-11T18:43:41.916360+00:00",
+  "audit_timestamp_utc": "2026-12-14T19:43:04.582234+00:00",
   "inputs": {
     "puzzles": "data\\frozen\\puzzles.csv",
     "games": "data\\frozen\\games.pgn",
@@ -8,29 +8,29 @@
   "manifest_summary": {
     "seed": 1800,
     "puzzle_filter": [
-      1800,
-      2000
+      1200,
+      1999
     ],
     "game_both_elo_filter": [
-      1100,
-      1400
+      1200,
+      1999
     ],
     "game_sample_scope": "source_prefix",
-    "game_scan_limit_mib": 5000,
+    "game_scan_limit_mib": 512,
     "game_scan_capped": true,
-    "games_scanned_from_source": 16085688,
-    "qualifying_games_in_scanned_prefix": 1778136,
+    "games_scanned_from_source": 1642436,
+    "qualifying_games_in_scanned_prefix": 698243,
     "game_source_hash_scope": "prefix",
-    "game_source_bytes_hashed": 5243000000,
+    "game_source_bytes_hashed": 536883200,
     "game_source_total_bytes": 30885485643
   },
   "puzzles": {
-    "rows": 5000,
+    "rows": 8000,
     "rating": {
-      "n": 5000,
-      "min": 1800,
-      "median": 1905.0,
-      "max": 2000
+      "n": 8000,
+      "min": 1200,
+      "median": 1599.5,
+      "max": 1999
     },
     "rating_within_requested_range": true,
     "missing_or_empty_fields": {
@@ -43,120 +43,120 @@
       "NbPlays": 0,
       "Themes": 0,
       "GameUrl": 0,
-      "OpeningTags": 4041,
-      "DailyDate": 4989
+      "OpeningTags": 6368,
+      "DailyDate": 7996
     },
-    "unique_theme_count": 68,
-    "theme_links": 22297,
+    "unique_theme_count": 72,
+    "theme_links": 35509,
     "focal_theme_counts": {
-      "quietMove": 296,
-      "endgame": 2289,
-      "defensiveMove": 477
+      "quietMove": 262,
+      "endgame": 3759,
+      "defensiveMove": 458
     },
     "top_20_themes": [
       {
-        "theme": "middlegame",
-        "puzzles": 2498
+        "theme": "short",
+        "puzzles": 4280
       },
       {
-        "theme": "crushing",
-        "puzzles": 2448
+        "theme": "middlegame",
+        "puzzles": 3836
       },
       {
         "theme": "endgame",
-        "puzzles": 2289
+        "puzzles": 3759
       },
       {
-        "theme": "short",
-        "puzzles": 2269
-      },
-      {
-        "theme": "long",
-        "puzzles": 2060
+        "theme": "crushing",
+        "puzzles": 3477
       },
       {
         "theme": "advantage",
-        "puzzles": 2007
+        "puzzles": 2923
       },
       {
-        "theme": "master",
-        "puzzles": 746
-      },
-      {
-        "theme": "veryLong",
-        "puzzles": 581
-      },
-      {
-        "theme": "fork",
-        "puzzles": 564
-      },
-      {
-        "theme": "sacrifice",
-        "puzzles": 529
-      },
-      {
-        "theme": "defensiveMove",
-        "puzzles": 477
+        "theme": "long",
+        "puzzles": 2683
       },
       {
         "theme": "mate",
-        "puzzles": 472
+        "puzzles": 1494
       },
       {
-        "theme": "advancedPawn",
-        "puzzles": 413
+        "theme": "master",
+        "puzzles": 1079
+      },
+      {
+        "theme": "fork",
+        "puzzles": 1063
+      },
+      {
+        "theme": "mateIn2",
+        "puzzles": 779
+      },
+      {
+        "theme": "sacrifice",
+        "puzzles": 720
       },
       {
         "theme": "pin",
-        "puzzles": 410
+        "puzzles": 641
+      },
+      {
+        "theme": "veryLong",
+        "puzzles": 602
       },
       {
         "theme": "kingsideAttack",
-        "puzzles": 337
+        "puzzles": 582
       },
       {
-        "theme": "discoveredAttack",
-        "puzzles": 314
-      },
-      {
-        "theme": "quietMove",
-        "puzzles": 296
+        "theme": "advancedPawn",
+        "puzzles": 573
       },
       {
         "theme": "deflection",
-        "puzzles": 286
+        "puzzles": 474
+      },
+      {
+        "theme": "discoveredAttack",
+        "puzzles": 463
       },
       {
         "theme": "attraction",
-        "puzzles": 266
+        "puzzles": 460
       },
       {
-        "theme": "exposedKing",
-        "puzzles": 260
+        "theme": "defensiveMove",
+        "puzzles": 458
+      },
+      {
+        "theme": "opening",
+        "puzzles": 405
       }
     ],
     "daily_date": {
-      "nonempty_rows": 11,
-      "missing_or_empty_rows": 4989,
+      "nonempty_rows": 4,
+      "missing_or_empty_rows": 7996,
       "malformed_values": 0,
-      "distinct_utc_dates": 11,
-      "min_utc_date": "2021-05-18",
-      "max_utc_date": "2026-05-05"
+      "distinct_utc_dates": 4,
+      "min_utc_date": "2021-09-20",
+      "max_utc_date": "2026-09-19"
     }
   },
   "games": {
     "rows": 1000,
     "white_elo": {
       "n": 1000,
-      "min": 1100,
-      "median": 1263.0,
-      "max": 1400
+      "min": 1200,
+      "median": 1596.0,
+      "max": 1998
     },
     "black_elo": {
       "n": 1000,
-      "min": 1100,
-      "median": 1261.0,
-      "max": 1400
+      "min": 1200,
+      "median": 1608.0,
+      "max": 1997
     },
     "ratings_within_requested_range": true,
     "missing_or_empty_headers": {
@@ -171,58 +171,53 @@
     "date_coverage": {
       "valid_dates": 1000,
       "unknown_or_invalid_dates": 0,
-      "distinct_days": 6,
+      "distinct_days": 1,
       "min": "2026-11-01",
-      "max": "2026-11-06",
+      "max": "2026-11-01",
       "games_by_day": {
-        "2026-11-01": 187,
-        "2026-11-02": 194,
-        "2026-11-03": 192,
-        "2026-11-04": 203,
-        "2026-11-05": 186,
-        "2026-11-06": 38
+        "2026-11-01": 1000
       }
     },
     "top_time_controls": [
       {
+        "time_control": "180+0",
+        "games": 309
+      },
+      {
         "time_control": "600+0",
-        "games": 233
+        "games": 212
       },
       {
         "time_control": "300+0",
-        "games": 220
-      },
-      {
-        "time_control": "180+0",
-        "games": 203
+        "games": 176
       },
       {
         "time_control": "180+2",
-        "games": 136
+        "games": 132
       },
       {
         "time_control": "300+3",
-        "games": 109
+        "games": 69
       },
       {
         "time_control": "600+5",
-        "games": 57
+        "games": 47
       },
       {
         "time_control": "900+10",
-        "games": 15
+        "games": 11
       },
       {
         "time_control": "1800+0",
-        "games": 5
+        "games": 7
+      },
+      {
+        "time_control": "1500+0",
+        "games": 6
       },
       {
         "time_control": "900+0",
         "games": 4
-      },
-      {
-        "time_control": "600+3",
-        "games": 2
       }
     ]
   },

@@ -9,9 +9,12 @@ import sqlite3
 
 import chess
 import zstandard
+import pytest
 
+from src.audit_data import audit_data
 from src.prepare_data import (PLAYER_BANDS, PUZZLE_COLUMNS, _StatusBar, _game_matches,
-                              _game_player_band_counts, _game_rows, _puzzle_rows, _sample, prepare_data)
+                              _game_player_band_counts, _game_rows, _puzzle_rows, _sample,
+                              build_representations, prepare_data)
 
 
 def test_expected_puzzle_schema():
@@ -233,8 +236,39 @@ def test_prepare_writes_partial_manifest_and_repeatable_band_sample(tmp_path):
     assert (tmp_path / "a" / "frozen" / "puzzles.csv").read_bytes() == (tmp_path / "b" / "frozen" / "puzzles.csv").read_bytes()
     assert (tmp_path / "a" / "frozen" / "games.pgn").read_bytes() == (tmp_path / "b" / "frozen" / "games.pgn").read_bytes()
     conn = sqlite3.connect(tmp_path / "a" / "processed" / "project.sqlite")
+    tables = {row[0] for row in conn.execute(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
+    )}
+    assert tables == {"puzzle", "puzzle_theme", "game", "game_move"}
     move_rows = conn.execute("SELECT side, player_rating, player_rating_band FROM game_move ORDER BY ply").fetchall()
     conn.close()
     assert move_rows == [("white", 1250, "1200-1299"), ("black", 1750, "1700-1799")]
     assert (tmp_path / "a" / "processed" / "provenance_manifest.json").is_file()
-    assert json.loads((tmp_path / "a" / "processed" / "provenance_manifest.json").read_text())["seed"] == 9
+    manifest = json.loads((tmp_path / "a" / "processed" / "provenance_manifest.json").read_text())
+    assert manifest["seed"] == 9
+    assert manifest["database_schema"]["tables"] == ["puzzle", "puzzle_theme", "game", "game_move"]
+    assert "position_sequence_build" not in manifest
+    database_hash = hashlib.sha256(
+        (tmp_path / "a" / "processed" / "project.sqlite").read_bytes()
+    ).hexdigest()
+    assert manifest["database_schema"]["sha256"] == database_hash
+    audit = audit_data(tmp_path / "a" / "frozen",
+                       tmp_path / "a" / "processed" / "provenance_manifest.json",
+                       tmp_path / "a" / "artifacts")
+    assert audit["puzzles"]["rating_within_requested_range"] is True
+    assert audit["games"]["ratings_within_requested_range"] is True
+
+
+def test_build_representations_rejects_non_source_tables_without_modifying_database(tmp_path):
+    output = tmp_path / "processed"
+    output.mkdir()
+    database = output / "project.sqlite"
+    with sqlite3.connect(database) as conn:
+        conn.execute("CREATE TABLE unexpected_data (value TEXT)")
+        conn.execute("INSERT INTO unexpected_data VALUES ('preserve me')")
+
+    with pytest.raises(ValueError, match="outside the source-normalized schema"):
+        build_representations(tmp_path / "missing.csv", tmp_path / "missing.pgn", output)
+
+    with sqlite3.connect(database) as conn:
+        assert conn.execute("SELECT value FROM unexpected_data").fetchone() == ("preserve me",)

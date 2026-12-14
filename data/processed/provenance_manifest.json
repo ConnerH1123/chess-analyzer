@@ -31,15 +31,6 @@
       "1800-1899": 259,
       "1900-1999": 231
     },
-    "heldout_tactic_labels_unseen_in_training": 0,
-    "puzzle_opponent_reply_positions": 11699,
-    "puzzle_position_tactic_links": 19075,
-    "puzzle_positions": 39398,
-    "puzzle_sequence_errors": 0,
-    "puzzle_setup_positions": 8000,
-    "puzzle_solver_positions": 19699,
-    "puzzle_split_groups": 7999,
-    "puzzle_tactic_target_themes": 41,
     "puzzle_target_per_band": 1000,
     "puzzles": 8000,
     "puzzles_by_rating_band": {
@@ -52,17 +43,19 @@
       "1800-1899": 1000,
       "1900-1999": 1000
     },
-    "puzzles_empty_tactic_set": 3157,
-    "puzzles_exact_set_eligible": 4681,
-    "puzzles_heldout": 1600,
-    "puzzles_target_set_exceeds_solver_positions": 162,
-    "puzzles_train": 6400,
-    "puzzles_without_solver_positions": 0,
     "sampled_games": 1000,
     "sampled_puzzles": 8000,
-    "tactic_labels_absent_from_sample": 0,
-    "tactic_labels_missing_from_training": 0,
     "theme_links": 35509
+  },
+  "database_schema": {
+    "sha256": "5edfcbd14bd177b706ed94b602ca7487ecaf49b45d949560e8af8185f4241684",
+    "tables": [
+      "puzzle",
+      "puzzle_theme",
+      "game",
+      "game_move"
+    ],
+    "version": "source-normalized-v1"
   },
   "filters": {
     "game_both_elo": [
@@ -89,54 +82,15 @@
   },
   "outputs": {
     "games": "data\\frozen\\games.pgn",
-    "position_sequence_audit_json": "artifacts\\position_sequence_audit.json",
-    "position_sequence_audit_markdown": "artifacts\\position_sequence_audit.md",
-    "position_sequences": "data\\processed\\project.sqlite",
-    "puzzle_split": "data\\processed\\project.sqlite",
-    "puzzles": "data\\frozen\\puzzles.csv"
+    "project_sqlite": "data\\processed\\project.sqlite",
+    "puzzles": "data\\frozen\\puzzles.csv",
+    "theme_matrix": "data\\processed\\puzzle_theme_matrix.csv"
   },
-  "phase4_tactic_detector": {
-    "artifacts": {
-      "heldout_position_scores": "artifacts/heldout_position_scores.csv",
-      "model": "artifacts/tactic_detector.joblib",
-      "report_json": "artifacts/tactic_detector_evaluation.json",
-      "report_markdown": "artifacts/tactic_detector_evaluation.md"
-    },
-    "baseline_exact_set_accuracy": 0.1279916753381894,
-    "heldout_structurally_ineligible_included": 32,
-    "heldout_tag_set_evaluable": 961,
-    "model_exact_set_accuracy": 0.11030176899063475,
-    "model_version": "phase4-sequence-multilabel-noisy-or-v3",
-    "optimizer_converged": true,
-    "optimizer_iterations": 301,
-    "position_labels": "none assigned during training; puzzle-level theme sets supervise sequence presence and do not verify local labels",
-    "position_prediction_threshold_percent": 75.0,
-    "seed": 1800,
-    "status": "complete",
-    "train_puzzles_eligible": 3882,
-    "training_structurally_ineligible_included": 130
-  },
-  "position_sequence_build": {
-    "position_rows": "one pre-move state per UCI move, role-tagged; solver decisions are the tactic inputs",
-    "schema_version": "phase2-v1",
-    "split_assignment": "deferred to grouped data audit; source-game and position keys are retained",
-    "weak_labels": "puzzle-level target themes linked to each solver-decision position and solution move"
-  },
-  "position_split": {
-    "assignment_rule": "deterministic greedy group allocation; target-label groups are present in training; heldout label coverage is preferred where independent groups permit; additional groups are accepted when they reduce normalized per-band heldout-count deviation; not guaranteed globally optimal",
-    "grouping": [
-      "all rows for a puzzle stay together",
-      "puzzles sharing normalized source_game_key are unioned",
-      "puzzles sharing position_key are unioned"
-    ],
-    "heldout_fraction_target": 0.2,
-    "heldout_puzzles": 1600,
-    "heldout_unseen_tactic_labels": [],
-    "seed": 1800,
-    "status": "complete",
-    "tactic_labels_absent_from_sample": [],
-    "tactic_labels_missing_from_training": [],
-    "train_puzzles": 6400
+  "phase1_audit": {
+    "database_schema_version": "source-normalized-v1",
+    "report_json": "artifacts/phase1_codebase_data_audit.json",
+    "report_markdown": "artifacts/phase1_codebase_data_audit.md",
+    "status": "complete"
   },
   "seed": 1800,
   "sources": [
@@ -154,5 +108,19 @@
       "path": "D:\\chess_data\\raw\\lichess_db_standard_rated_2026-11.pgn.zst",
       "sha256": "878bb2c052cc09c34146d65305b6ab27162af1970a39c19fb02e9ceee99c9fb5"
     }
-  ]
+  ],
+  "exploratory_audit": {
+    "json_artifact": "artifacts\\exploratory_audit.json",
+    "markdown_artifact": "artifacts\\exploratory_audit.md",
+    "puzzle_rows_audited": 8000,
+    "game_rows_audited": 1000,
+    "game_sample_scope": "source_prefix",
+    "limitations": [
+      "Puzzle theme counts are descriptive multi-label counts; one puzzle may contribute to several themes.",
+      "Puzzle rating and game player Elo describe different populations and are not paired skill measurements.",
+      "The game sample is a seeded reservoir from the scanned compressed source prefix, not the complete monthly archive.",
+      "The game-source SHA-256 is a prefix hash unless the manifest explicitly says hash_scope=full.",
+      "This audit does not label game positions as quiet, defensive, or endgame decisions and does not estimate study effects."
+    ]
+  }
 }

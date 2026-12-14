@@ -1,41 +1,24 @@
-# 3. System Charter and Artifact Registry
+# System Charter and Artifact Registry — Phase 1
 
-## System charter
+## Charter
 
-- **Decision question:** Given one chess game, where may a supported tactic be available, what legal move candidates should be reviewed, and what uncertainty should the report show?
-- **Consequential question:** Given one chess game, to what extent can the prototype surface candidate tactical strengths and possible weaknesses by presenting tactic-label hypotheses alongside Stockfish move analysis, so the player can identify areas for further chess improvement?
-- **Intended product:** A one-game PGN review that preserves each position and played move, displays candidate tactic labels and legal candidate moves, and leaves the decision to the user. Rating-band guides and cross-game summaries are out of scope.
-- **Users / affected people:** A chess player reviewing one supplied game; opponents appear only as game participants and receive no rating-based judgments.
-- **Purpose and non-purpose:** Produce exploratory candidate tactic flags for one game. Puzzle labels and policy-generated position labels are weak supervision; they do not validate local game tactics. Current models did not beat the position-label prevalence baseline. Do not claim a candidate is an objectively best move, a definite missed tactic, rating weakness, causal study benefit, or validated player assessment.
-- **Domain boundary:** One supplied PGN mainline at a time, plus the existing processed Lichess puzzle data/model as a candidate-screening aid. Game ratings may be displayed as supplied metadata only. Rating conversions, player bands, cross-game aggregation, and general study recommendations are excluded.
-- **Position and move semantics:** Analyze board states before each ply, preserve side to move and the move played, and produce only legal move candidates. Puzzle FEN/move semantics and the 41-label vocabulary remain as documented in `docs/modeling_target_policy.md`; puzzle tags and auto-filled labels remain weak references rather than verified local truth.
-- **Authority:** The system suggests; the user decides whether a single-game candidate is tactically meaningful. Human reviewer and final deliverable owner: [TODO: identify].
-- **Success criteria / constraints:** One PGN parses or fails with an actionable message; each analyzed ply is linked to its board and move; candidate moves are legal; candidate tactic scores and abstentions are visible; known puzzle/game examples and a no-supported-tactic case are manually reviewed. Model flags remain exploratory because current exact-set accuracy is below the prevalence baseline.
-- **Version / owner / review date:** [TODO: assign version, owner, and review date.]
+- **Eventual objective:** Accept one user-supplied chess game and surface candidate tactical opportunities for the player to assess.
+- **Current status:** Clean baseline only. No training method, tactic model, label-to-position mapping, or single-game review application is implemented.
+- **Data boundary:** Preserve immutable compressed raw sources, frozen samples, and normalized source records. Puzzle themes describe puzzle records; they are not reviewed labels for individual board positions.
+- **Rating semantics:** Puzzle difficulty `Rating` and game-player `Elo` remain distinct. Do not make rating-band claims or compare players.
+- **Authority:** Any future system may offer candidates for review; the player retains decision authority. Accuracy and helpfulness criteria remain to be designed.
+- **Owner and review date:** [TODO: project owner to complete].
 
-## Artifact registry
+## Current artifact registry
 
-| Artifact ID | Path | Version/hash | Purpose and rubric link | Inputs | Outputs/dependencies | Status and verifier |
-|---|---|---|---|---|---|---|
-| A-01 | `AGENTS.md` | Current project revision | Canonical objective and workflow | User design decisions | Requirements for all artifacts | Updated AI draft; user review pending |
-| A-02 | `src/prepare_data.py`, `src/cli.py` | [TODO] | Reproducible source preparation | Compressed Lichess archives | Frozen slices, SQLite, provenance | Existing pipeline; prepared artifacts support the pivot, no new rating coverage required |
-| A-03 | `data/frozen/puzzles.csv`, `data/frozen/games.pgn` | Manifest-linked | Immutable bounded analysis inputs | Public archives | Frozen records | Existing training/reference sample; game-position labels remain unverified |
-| A-04 | `src/audit_data.py`, `artifacts/exploratory_audit.*` | Manifest-linked | Exploratory data audit | Frozen records | Audit summary | Existing baseline only |
-| A-05 | `src/train_tactic_detector.py`, `src/train_autofill_position_detector.py` | Phase 4 v3 plus weak position-label comparison | Experimental tactic screening for one-game positions | Existing puzzle sequences, auto-labels, and grouped split | Model scores and weak-label comparisons | Implemented experimental models; neither beat the position-label prevalence baseline on the latest local-label comparison |
-| A-06 | `src/analyze_game.py` | Single-game MVP; model and search settings are CLI-configurable | Parse one supplied game, screen each selected position, and report tactic/move candidates | One PGN, hybrid detector, Stockfish executable | One Markdown report with board, played move, candidate labels/scores, Stockfish lines, and limitations | Implemented and run with demo; student review of interpretation pending |
-| A-07 | `docs/modeling_target_policy.md` | 2026-12-11 | Phase 1 target vocabulary, position/move units, weak-supervision and negative-example policy | User design decisions; Lichess theme glossary and FEN/move semantics | Contract for position sequence and later model evaluation | Documented AI draft; user review pending |
-| A-08 | `src/puzzle_positions.py`, `src/build_puzzle_positions.py` | `phase2-v1` | Expand puzzle lines into role-tagged pre-move states and weak target links | Normalized puzzle and puzzle-theme tables | Four puzzle-sequence tables and manifest counts | Implemented AI draft; user review pending |
-| A-09 | `src/audit_position_data.py`, `artifacts/position_sequence_audit.*` | Seed 1800 / 20% holdout | Group leakage-linked puzzles, assign deterministic partitions, audit support | Phase 2 sequence tables and target vocabulary | `puzzle_split`, per-band split and tactic-support audit, manifest counts | Implemented AI draft; user review pending |
-| A-10 | `src/train_tactic_detector.py`, `artifacts/tactic_detector_evaluation.*` | `phase4-sequence-multilabel-noisy-or-v3`, seed 1800 | Multi-label sequence-level noisy-OR position detector and held-out puzzle-tag evaluation | Puzzle sequence, grouped split, target vocabulary | Fitted classifier state, all held-out position scores and predicted tag sets, prevalence comparison, group-bootstrap uncertainty | Implemented AI draft; user review pending |
-| A-11 | `src/build_annotation_dataset.py`, `data/annotation/` | Seed 1800; minimum 3 puzzles per tactic | Compact spreadsheet-ready sample for reviewed local position labels | Frozen processed puzzles plus four validated raw-archive supplements | 74-puzzle inventory, 152-position annotation sheet, 41-theme coverage and checksums | Generated AI draft; user review and position labeling pending |
-| A-12 | `src/annotate_positions.py` | Interactive CLI; validates against the 41-theme vocabulary | Terminal board display and durable position-level labeling | `solver_position_annotations.csv` | Incrementally updated annotation CSV and progress/checksum manifest | Implemented AI draft; user review pending |
-| A-13 | `src/annotation_autofill.py`, `src/apply_database_autofill.py` | Shared documented propagation rules; read-only SQLite input | Generate weak pre-tags across the processed puzzle database and audit per-tactic support | `data/processed/project.sqlite` | Position CSV, 41-row support CSV, source/artifact hashes, and counts under `data/annotation/database_autofill/` | Generated AI draft; 40/41 labels have at least 2 position instances; weak labels require user review |
-| A-14 | `src/train_autofill_position_detector.py`, `artifacts/autofill_position_supervision/` | `phase4-sequence-plus-position-weak-autofill-v1`; seed 1800; 50/50 sequence/position losses | Compare direct weak position-label training against sequence model on the same held-out auto-labeled positions | Processed puzzle DB, shared leakage split, database-wide auto-fill CSV, existing sequence-model scores | Model artifact, paired held-out predictions, per-label metrics, exact-set/top-1/F1 results, and group-bootstrap interval | Experiment complete; no exact-set improvement established; reference labels are policy-generated and unverified |
-| A-15 | `demo.pgn`, `demo_tactic_review.md` | 8 plies; Stockfish 19, depth 12, MultiPV 3 | Demonstrate the single-game analysis workflow | Selected game from `data/frozen/games.pgn`, saved hybrid detector, extracted Stockfish executable | Eight position reports with model hypotheses and engine lines | Generated successfully; illustrative only; student should inspect positions |
-| A-16 | `stockfish/stockfish-windows-x86-64-universal.exe` | Stockfish 19 universal Windows x86-64; excluded from source control | Local UCI engine for candidate analysis | Downloaded official Stockfish archive | MultiPV lines and played-move evaluation comparisons | Launch verified through `python-chess`; executable/archive are local dependencies |
+| Artifact | Purpose | Status |
+|---|---|---|
+| `data/frozen/puzzles.csv` | Bounded puzzle source records | Retained |
+| `data/frozen/games.pgn` | Bounded game sample from a compressed source prefix | Retained; prefix scope must remain explicit |
+| `data/processed/project.sqlite` | Normalized `puzzle`, `puzzle_theme`, `game`, and `game_move` tables | Retained; source-normalized schema only |
+| `data/processed/puzzle_theme_matrix.csv` | Wide puzzle-by-theme representation | Retained; derived descriptive view |
+| `data/processed/provenance_manifest.json` | Source, filter, scan, and count provenance | Retained and refreshed for the current schema |
+| `artifacts/phase1_codebase_data_audit.md` and `.json` | Repository/data audit and reset verification | Current Phase 1 outputs |
+| `artifacts/exploratory_audit.md` and `.json` | Descriptive frozen-data audit | Retained |
 
-## Trace links
-
-- **Backward trace:** Lichess puzzle fields/themes and FEN/move semantics → `data/frozen/puzzles.csv` → `project.sqlite` sequence positions and grouped split → Phase 4 model artifacts/evaluations → CLI label hypotheses. User PGN → `src/analyze_game.py` pre-move FEN/move context → Stockfish 19 UCI lines and score comparison → `demo_tactic_review.md`. Source fingerprints and scope are recorded in `data/processed/provenance_manifest.json` and `docs/observation_semantics_representation.md`.
-- **Forward trace:** `docs/portfolio_submission_map.md` maps the consequential question and all seven grading criteria to implementation, evidence, report, and defense. The student must verify the crosswalk against the final uploaded files.
-- **Controlled failure/repair record:** Initial CLI invocation did not find Stockfish on PATH and correctly emitted a model-only report plus an installation message. After extracting the supplied archive to `stockfish/` and passing its executable path with `--stockfish`, the same 8-ply demo completed with Stockfish 19 at depth 12 and MultiPV 3. The exact command is in `README.md`; engine-backed lines in `demo_tactic_review.md` confirm the repair. Owner review remains pending.
+Model, position-label, and game-review artifacts are intentionally absent. Future artifacts require an approved design and must be versioned separately from source records.

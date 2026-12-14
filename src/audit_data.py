@@ -120,6 +120,18 @@ def audit_data(frozen_dir: Path = Path("data/frozen"),
                 time_controls[control] += 1
 
     game_scan = manifest.get("game_scan", {})
+    puzzle_rating_range = manifest.get("filters", {}).get("puzzle_rating")
+    game_elo_range = manifest.get("filters", {}).get("game_both_elo")
+    puzzle_range_valid = (
+        isinstance(puzzle_rating_range, list)
+        and len(puzzle_rating_range) == 2
+        and all(isinstance(value, int) for value in puzzle_rating_range)
+    )
+    game_range_valid = (
+        isinstance(game_elo_range, list)
+        and len(game_elo_range) == 2
+        and all(isinstance(value, int) for value in game_elo_range)
+    )
     game_source = next(
         (source for source in manifest.get("sources", []) if source.get("path", "").endswith(".pgn.zst")),
         {},
@@ -147,7 +159,10 @@ def audit_data(frozen_dir: Path = Path("data/frozen"),
         "puzzles": {
             "rows": len(puzzle_rows),
             "rating": _numeric_summary(puzzle_ratings),
-            "rating_within_requested_range": all(1800 <= rating <= 2000 for rating in puzzle_ratings),
+            "rating_within_requested_range": (
+                all(puzzle_rating_range[0] <= rating <= puzzle_rating_range[1] for rating in puzzle_ratings)
+                if puzzle_range_valid and puzzle_ratings else None
+            ),
             "missing_or_empty_fields": missing_puzzle_fields,
             "unique_theme_count": len(theme_counts),
             "theme_links": sum(theme_counts.values()),
@@ -168,7 +183,9 @@ def audit_data(frozen_dir: Path = Path("data/frozen"),
             "black_elo": _numeric_summary(black_elos),
             "ratings_within_requested_range": (
                 len(white_elos) == games_scanned and len(black_elos) == games_scanned
-                and all(1100 <= value <= 1400 for value in white_elos + black_elos)
+                and game_range_valid
+                and all(game_elo_range[0] <= value <= game_elo_range[1]
+                        for value in white_elos + black_elos)
             ),
             "missing_or_empty_headers": {field: missing_game_headers[field] for field in GAME_HEADERS},
             "date_coverage": {
@@ -227,7 +244,7 @@ def _render_markdown(result: dict[str, Any]) -> str:
         "## Puzzle audit",
         "",
         f"- Rating min / median / max: {puzzles['rating']['min']} / {puzzles['rating']['median']} / {puzzles['rating']['max']}",
-        f"- All puzzle ratings in 1800–2000: {puzzles['rating_within_requested_range']}",
+        f"- All puzzle ratings within requested range {result['manifest_summary']['puzzle_filter']}: {puzzles['rating_within_requested_range']}",
         f"- Distinct themes: {puzzles['unique_theme_count']}; theme links: {puzzles['theme_links']:,} (multi-label)",
         f"- DailyDate nonempty: {puzzles['daily_date']['nonempty_rows']:,}/{puzzles['rows']:,}; UTC date range: {puzzles['daily_date']['min_utc_date']} to {puzzles['daily_date']['max_utc_date']} ({puzzles['daily_date']['malformed_values']} malformed)",
         "",
@@ -248,7 +265,7 @@ def _render_markdown(result: dict[str, Any]) -> str:
         "", "## Game audit", "",
         f"- White Elo min / median / max: {games['white_elo']['min']} / {games['white_elo']['median']} / {games['white_elo']['max']}",
         f"- Black Elo min / median / max: {games['black_elo']['min']} / {games['black_elo']['median']} / {games['black_elo']['max']}",
-        f"- All available player ratings in 1100–1400 with both present: {games['ratings_within_requested_range']}",
+        f"- All available player ratings within requested range {result['manifest_summary']['game_both_elo_filter']} with both present: {games['ratings_within_requested_range']}",
         f"- Valid dates: {games['date_coverage']['valid_dates']:,}; unknown/invalid: {games['date_coverage']['unknown_or_invalid_dates']:,}; distinct days: {games['date_coverage']['distinct_days']}",
         f"- Observed date range: {games['date_coverage']['min']} to {games['date_coverage']['max']}",
         "", "### Missing game headers", "", "| Header | Missing rows |", "|---|---:|",

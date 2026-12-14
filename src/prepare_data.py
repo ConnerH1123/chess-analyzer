@@ -26,11 +26,6 @@ import chess
 import chess.pgn
 import zstandard
 
-try:  # Support both `python src/cli.py` and package imports from tests/tools.
-    from .puzzle_positions import POSITION_SCHEMA_VERSION, build_position_sequences
-except ImportError:  # pragma: no cover - exercised by the CLI import layout.
-    from puzzle_positions import POSITION_SCHEMA_VERSION, build_position_sequences
-
 PUZZLE_COLUMNS = ["PuzzleId", "FEN", "Moves", "Rating", "RatingDeviation", "Popularity", "NbPlays", "Themes", "GameUrl", "OpeningTags", "DailyDate"]
 PUZZLE_DEFAULT = Path(r"D:\chess_data\raw\lichess_db_puzzle.csv.zst")
 PGN_DEFAULT = Path(r"D:\chess_data\raw\lichess_db_standard_rated_2026-11.pgn.zst")
@@ -75,6 +70,15 @@ def download_source(url: str, destination: Path, progress=None) -> dict[str, Any
         return {"url": url, "path": str(destination), "bytes_downloaded": size,
                 "sha256": digest.hexdigest(), "hash_scope": "partial", "status": "partial_or_failed",
                 "error": str(exc), "elapsed_seconds": round(time.monotonic() - started, 3), "partial_path": str(partial)}
+
+
+def _sha256_file(path: Path) -> str:
+    """Hash a generated file without loading it into memory."""
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 @dataclass
@@ -395,15 +399,25 @@ def _write_games(path: Path, games: list[chess.pgn.Game]) -> None:
 
 
 def build_representations(puzzle_path: Path, pgn_path: Path, output: Path) -> dict[str, int]:
-    """Build normalized tables, puzzle position sequences, and theme matrix CSV."""
+    """Build source-normalized tables and the puzzle-theme matrix CSV."""
     output.mkdir(parents=True, exist_ok=True)
     db_path = output / "project.sqlite"
     conn = sqlite3.connect(db_path)
+    expected_tables = {"puzzle", "puzzle_theme", "game", "game_move"}
+    existing_tables = {
+        row[0] for row in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
+        )
+    }
+    unexpected_tables = existing_tables - expected_tables
+    if unexpected_tables:
+        conn.close()
+        raise ValueError(
+            "Processed database contains tables outside the source-normalized schema: "
+            f"{sorted(unexpected_tables)}. Remove or replace this database before rebuilding."
+        )
     conn.executescript("""
         PRAGMA foreign_keys=ON;
-        DROP TABLE IF EXISTS puzzle_split;
-        DROP TABLE IF EXISTS puzzle_position_tactic; DROP TABLE IF EXISTS puzzle_position;
-        DROP TABLE IF EXISTS puzzle_sequence_error; DROP TABLE IF EXISTS puzzle_sequence;
         DROP TABLE IF EXISTS game_move; DROP TABLE IF EXISTS puzzle_theme; DROP TABLE IF EXISTS puzzle; DROP TABLE IF EXISTS game;
         CREATE TABLE puzzle (puzzle_id TEXT PRIMARY KEY, fen TEXT NOT NULL, moves_uci TEXT NOT NULL, rating INTEGER NOT NULL, rating_deviation INTEGER, popularity INTEGER, plays INTEGER, game_url TEXT, opening_tags TEXT, daily_date TEXT);
         CREATE TABLE puzzle_theme (puzzle_id TEXT NOT NULL REFERENCES puzzle(puzzle_id), theme TEXT NOT NULL, PRIMARY KEY (puzzle_id, theme));
@@ -440,7 +454,6 @@ def build_representations(puzzle_path: Path, pgn_path: Path, output: Path) -> di
                 game_move_count += 1
             game_count += 1
     conn.commit(); conn.close()
-    position_counts = build_position_sequences(db_path)
     themes = sorted({t for row in puzzles for t in row["Themes"].split() if t})
     matrix = output / "puzzle_theme_matrix.csv"
     with matrix.open("w", encoding="utf-8", newline="") as stream:
@@ -449,7 +462,7 @@ def build_representations(puzzle_path: Path, pgn_path: Path, output: Path) -> di
             present = set(row["Themes"].split())
             writer.writerow([row["PuzzleId"], *[int(theme in present) for theme in themes]])
     return {"puzzles": puzzle_count, "theme_links": theme_count, "games": game_count,
-            "game_moves": game_move_count, **position_counts}
+            "game_moves": game_move_count}
 
 
 def prepare_data(puzzle_source: Path = PUZZLE_DEFAULT, pgn_source: Path = PGN_DEFAULT,
@@ -552,12 +565,12 @@ def prepare_data(puzzle_source: Path = PUZZLE_DEFAULT, pgn_source: Path = PGN_DE
         "sources": [asdict(item) for item in sources],
         "acquisitions": acquisitions or [],
         "outputs": {"puzzles": str(puzzle_file), "games": str(game_file),
-                    "position_sequences": str(processed_dir / "project.sqlite")},
-        "position_sequence_build": {
-            "schema_version": POSITION_SCHEMA_VERSION,
-            "position_rows": "one pre-move state per UCI move, role-tagged; solver decisions are the tactic inputs",
-            "weak_labels": "puzzle-level target themes linked to each solver-decision position and solution move",
-            "split_assignment": "deferred to grouped data audit; source-game and position keys are retained",
+                    "project_sqlite": str(processed_dir / "project.sqlite"),
+                    "theme_matrix": str(processed_dir / "puzzle_theme_matrix.csv")},
+        "database_schema": {
+            "version": "source-normalized-v1",
+            "tables": ["puzzle", "puzzle_theme", "game", "game_move"],
+            "sha256": _sha256_file(processed_dir / "project.sqlite"),
         },
         "counts": {**counts, "sampled_puzzles": len(puzzles), "sampled_games": len(game_scan.games),
                    "puzzles_by_rating_band": puzzle_bands,

@@ -1,42 +1,22 @@
-# 4.1 Data Dictionary: Frozen and Processed Lichess Data
+# Data Dictionary: Frozen and Processed Lichess Data
 
-**File Purpose:** Defines the rows, columns, keys, units, missing-value conventions, and derived fields in the frozen and processed project data. It is the field-level companion to `docs/observation_semantics_representation.md`.
+**Purpose:** Defines the source fields, normalized source tables, theme representation, missing-value conventions, and provenance for the retained Lichess sample. Source records are kept separate from future derived model artifacts.
 
-**Scope:** This describes the currently generated files under `data/frozen/`, `data/processed/`, and the audit artifacts under `artifacts/`. Raw source field meanings and puzzle-position rules follow the [Lichess Open Database documentation](https://database.lichess.org/); theme labels follow [Lichess Puzzle Themes](https://lichess.org/training/themes).
+**Source references:** Lichess Open Database schema and puzzle FEN semantics follow the [Lichess database documentation](https://database.lichess.org/); theme names and descriptions follow [Lichess Puzzle Themes](https://lichess.org/training/themes).
 
 ## 1. Data files and row units
 
-| Path | Format | What one row/record represents | Current size/count |
+| Path | Format | Record unit | Current contents |
 |---|---|---|---:|
-| `data/frozen/puzzles.csv` | CSV | One Lichess tactical puzzle record retained by the 1200–1999 rating and quality filters | 8,000 rows |
-| `data/frozen/games.pgn` | PGN text | One standard rated chess game, encoded as tag-pair headers plus movetext | 1,000 games |
-| `data/processed/project.sqlite` | SQLite | Normalized puzzle/game records, Phase 2 sequences, and Phase 3 grouped split | 8,000 puzzles; 35,509 theme links; 39,398 puzzle states; 19,699 solver positions; 19,075 weak tactic links; 8,000 split rows |
-| `artifacts/position_sequence_audit.json` / `.md` | JSON / Markdown | Coverage, leakage groups, split counts, and target-label support | One current report pair |
-| `artifacts/tactic_detector.joblib` | Joblib | Portable coefficient and class-order state for the Phase 4 independent-sigmoid model | One model; seed 1800 |
-| `artifacts/heldout_position_scores.csv` | CSV | One row per held-out solver position, with independent score per tactic, predicted tactic set, and puzzle weak-tag context | 3,943 held-out solver positions |
-| `artifacts/tactic_detector_evaluation.json` / `.md` | JSON / Markdown | Model settings, baseline, weak tag-set metrics, per-label support, group-bootstrap intervals, and limits | One current report pair |
-| `artifacts/autofill_position_supervision/autofill_position_detector.joblib` | Joblib | Hybrid sequence-plus-position weak-label detector | One seed-1800 model; sequence supervision retains all 41 classes |
-| `artifacts/autofill_position_supervision/autofill_position_heldout_scores.csv` | CSV | Hybrid predictions paired with sequence-model predictions on held-out auto-labeled positions | 1,558 positions |
-| `artifacts/autofill_position_supervision/autofill_position_training_evaluation.json` / `.md` | JSON / Markdown | Position weak-label training configuration, accuracy/F1 comparison, per-label support, and group-bootstrap interval | Hybrid exact-set 17.4%; sequence 18.0%; position prevalence baseline 19.5% |
-| `data/annotation/solver_position_annotations.csv` | CSV | Editable human annotation template, one row per solver-decision position, with the puzzle's correct next move in SAN and UCI | 152 positions from 74 puzzles |
-| `data/annotation/selected_puzzles.csv` | CSV | Selected puzzle inventory and source-tag context | 74 puzzles |
-| `data/annotation/tactic_coverage.csv` | CSV | Selected puzzle IDs and coverage count for each of the 41 tactic labels | 41 tactic rows; at least 3 puzzles each |
-| `data/annotation/supplemental_raw_puzzles.csv` | CSV | Four valid rare-theme puzzle records copied from the local immutable raw puzzle archive | 4 puzzles |
-| `data/annotation/annotation_manifest.json` / `ANNOTATION_GUIDE.md` | JSON / Markdown | Selection provenance, checksums, and instructions for completing the worksheet | One manifest and guide |
-| `data/annotation/database_autofill/database_autofill_positions.csv` | CSV | Weak sequence-derived tactic labels for every database solver position covered by an auto-fill policy | 7,995 positions across 3,262 puzzles |
-| `data/annotation/database_autofill/database_autofill_coverage.csv` | CSV | Distinct pre-tagged position and puzzle support for each tactic type | 41 tactic rows; 40 have at least 2 positions |
-| `data/annotation/database_autofill/database_autofill_manifest.json` | JSON | Input database fingerprint, policy semantics, generated artifact checksums, and support summary | 1 manifest; 8,000-puzzle source database |
-| `src/annotate_positions.py` | Python CLI | Displays solver-position boards, validates multi-label responses, and saves each annotation to the worksheet | One interactive command |
-| `src/analyze_game.py` | Python CLI | Parses the first game in a user-supplied PGN, screens pre-move positions, and calls Stockfish UCI when configured | One Markdown report per input game |
-| `<PGN stem>_tactic_review.md` | Markdown | One report row per analyzed ply with board/FEN, played move, tactic hypotheses/scores, and optional Stockfish lines/evaluation | Generated beside the PGN unless `--output` is supplied; private game content stays local |
-| `demo.pgn` | PGN text | One selected public Lichess game used to demonstrate the one-game CLI | 8 plies; 4 full moves |
-| `demo_tactic_review.md` | Markdown | Stockfish-backed review of the demo PGN, with position context, model hypotheses, candidate lines, and played-move comparisons | 8 analyzed positions; Stockfish 19, depth 12, MultiPV 3 |
-| `data/processed/puzzle_theme_matrix.csv` | CSV matrix | One row per puzzle, with binary columns for theme membership | 8,000 rows; 73 columns including `PuzzleId` |
-| `data/processed/provenance_manifest.json` | JSON | One project-run record describing filters, sources, hashes, outputs, counts, scan scope, and audit references | One JSON object |
-| `artifacts/exploratory_audit.json` | JSON | One audit summary object with nested puzzle/game summaries and limitations | One JSON object |
-| `artifacts/exploratory_audit.md` | Markdown | Human-readable rendering of the same audit | One report |
+| `data/frozen/puzzles.csv` | CSV | One retained Lichess puzzle | 8,000 rows |
+| `data/frozen/games.pgn` | PGN | One retained standard-rated game | 1,000 games |
+| `data/processed/project.sqlite` | SQLite | Source-normalized puzzle/game tables only | 8,000 puzzles; 35,509 theme links; 1,000 games; 66,347 moves |
+| `data/processed/puzzle_theme_matrix.csv` | CSV | One puzzle row with one binary column per observed theme | 8,000 rows; 72 theme columns |
+| `data/processed/provenance_manifest.json` | JSON | Source hashes/scopes, filters, sample counts, and schema version | One current manifest |
+| `artifacts/phase1_codebase_data_audit.md` / `.json` | Markdown / JSON | Phase 1 code/data inventory and cleanup record | One report pair |
+| `artifacts/exploratory_audit.md` / `.json` | Markdown / JSON | Descriptive audit of frozen puzzle/game slices | One current report pair |
 
-The puzzle CSV and matrix are comma-separated with a header row. Empty CSV cells are empty strings. The PGN file is a sequence of games separated by blank lines; a game's tag-pair header and movetext together form one record. PGN headers are variable tags, not a fixed rectangular schema. Lichess documents the source puzzle CSV schema, the FEN/move relationship, popularity, opening-tag condition, and `DailyDate` units in its [database page](https://database.lichess.org/). The standard rated monthly PGN archive is a month-specific export; its documented sample shows the PGN header and movetext format, Glicko-2 Elo tags, and clock comments.
+The puzzle CSV and theme matrix are comma-separated with a header row. The PGN file contains records of tag-pair headers and movetext; PGN headers vary by game. Frozen files are retained sample records, not the complete raw archives.
 
 ## 2. Frozen puzzle CSV: `data/frozen/puzzles.csv`
 
@@ -82,19 +62,17 @@ One PGN game record represents one retained standard rated game. The current fil
 | `TimeControl` | string | PGN clock notation, e.g. `300+0` | Initial clock seconds plus increment seconds per move in the common single-period format. The project's filter estimates a 40-move budget as base + 40 × increment. | Present in all audited games; actual values are retained as strings |
 | `Termination` | string | Result/termination reason | Source label for why the game ended, such as time forfeit or resignation | Present in observed sample |
 
-The **movetext** after the headers is not a column: it is the ordered move sequence in standard algebraic notation, followed by the result marker. Comments may contain clock annotations such as `[%clk 0:04:58]`; if evaluation comments exist, they are annotations, not an analyzed position table. Lichess documents the PGN example format, says `WhiteElo` and `BlackElo` contain Glicko-2 ratings, and describes `%clk` comments in its [standard game archive documentation](https://database.lichess.org/).
+The **movetext** after the headers is not a column: it is the ordered move sequence in standard algebraic notation, followed by the result marker. Comments may contain clock values such as `[%clk 0:04:58]`; evaluation comments, if present, remain PGN comments rather than normalized columns. Lichess documents the PGN example format, says `WhiteElo` and `BlackElo` contain Glicko-2 ratings, and describes `%clk` comments in its [standard game archive documentation](https://database.lichess.org/).
 
-The game subset is a seeded reservoir sample from a 512 MiB compressed **source prefix**, not from the whole monthly file. The current manifest reports 1,000 retained games and 66,347 moves, with the source-prefix scan capped. Do not describe this as full-month coverage. The source file is 30,885,485,643 bytes, but only 536,883,200 bytes were hashed; the PGN digest in the manifest is a prefix hash, not a complete-source SHA-256. The audit artifacts currently document an earlier run; regenerate them before citing game-date or header summaries for this sample.
+The game subset is a seeded reservoir sample from a 512 MiB compressed **source prefix**, not from the whole monthly file. The current manifest reports 1,000 retained games and 66,347 moves, with the source-prefix scan capped. Do not describe this as full-month coverage. The source file is 30,885,485,643 bytes, but only 536,883,200 bytes were hashed; the PGN digest in the manifest is a prefix hash, not a complete-source SHA-256. The exploratory audit was regenerated for this frozen sample on 2026-12-14.
 
-## 6. Puzzle labels and position-sequence schema
-
-### 6.1 Theme glossary
+## 4. Source theme glossary
 
 This glossary covers the **72 distinct labels observed in the current 8,000-row frozen puzzle sample**. Definitions and category meanings are summarized from the [Lichess Puzzle Themes reference](https://lichess.org/training/themes), checked on 2026-12-11. Position cues are schematic verbal examples to help interpret each label; they are not extracted or validated example positions, and no board images are included here.
 
-The implemented Phase 1 target policy, including which glossary kinds count as tactics and how puzzle-level tags supervise solver-position sequences, is documented in [`modeling_target_policy.md`](modeling_target_policy.md).
+This glossary describes source theme semantics. The project has not selected or implemented a new model target policy; source puzzle themes remain puzzle-level metadata.
 
-Lichess assigns labels to puzzles, not independently to every move in a puzzle's solution. Multiple labels can describe one puzzle. “Motif” means a tactical pattern that can often be tied to a move; “context” describes the phase or strategic setting; “outcome,” “length,” and “origin” describe puzzle attributes rather than a tactic to play. The Phase 1 policy defines target inclusion and weak sequence supervision; this does not verify local position/move assignments. A label or cue does not establish that a move is objectively best in another position.
+Lichess assigns labels to puzzles, not independently to every move in a puzzle's solution. Multiple labels can describe one puzzle. “Motif” means a tactical pattern that can often be tied to a move; “context” describes the phase or strategic setting; “outcome,” “length,” and “origin” describe puzzle attributes rather than a tactic to play. A source label or cue does not establish that a move is objectively best in another position.
 
 | Lichess label | Meaning and kind | Schematic position cue (not a diagram) |
 |---|---|---|
@@ -173,15 +151,10 @@ Lichess assigns labels to puzzles, not independently to every move in a puzzle's
 
 Motif descriptions follow the Lichess theme text; context, length, outcome, and origin categories follow its corresponding groupings. Position cues are explanatory paraphrases, not additional Lichess definitions. Rare mate patterns can be hard to distinguish without the full move sequence; report uncertainty instead of treating a cue as a complete recognition rule.
 
-### 6.2 Position-sequence schema
 
-The intended derived position sequence expands a puzzle's FEN and ordered UCI move list into successive board states. Keep the initial pre-setup state, setup move, solver-to-move states, move index/ply, side to move, applied move, resulting state, puzzle ID, original labels, puzzle rating band, and train/held-out assignment. The Phase 1 mapping policy is documented in [`modeling_target_policy.md`](modeling_target_policy.md): one solver-decision position before each solver move; one or more predicted tactic classes per position; and puzzle-level tags used as weak sequence supervision rather than verified local labels. Do not imply that a puzzle label has been independently verified for every position or solution move.
+## 5. SQLite source-normalized representation: `data/processed/project.sqlite`
 
-For the pivoted game review, retain the supplied game identity, every analyzed ply, mover/side, pre-move position, played move, and resulting position. Preserve any source rating as optional metadata only. Rating-band assignment and Chess.com-to-Lichess conversion are outside the single-game product scope.
-
-## 4. SQLite relational representation: `data/processed/project.sqlite`
-
-The database has nine tables: four source/normalized tables (`puzzle`, `puzzle_theme`, `game`, `game_move`), four Phase 2 puzzle-sequence tables (`puzzle_sequence`, `puzzle_position`, `puzzle_position_tactic`, `puzzle_sequence_error`), and the Phase 3 `puzzle_split` table. Puzzle CSV source fields are normalized: themes are moved from a space-separated cell into the link table; field names use snake_case. `game_id` is a local sequential surrogate key, not a source-provided Lichess game ID. The preparation CLI creates a `game_move` row for each mainline ply, linking the player/side and that player's game-time rating band to the move and pre-move FEN. The Phase 2 builder adds role-tagged puzzle line states and weak puzzle-tactic links without changing source puzzle records. The Phase 3 audit adds one grouped partition assignment per puzzle.
+The database contains exactly four source-normalized tables: `puzzle`, `puzzle_theme`, `game`, and `game_move`. Puzzle CSV fields are normalized: themes are represented in a link table and field names use snake_case. `game_id` is a local sequential surrogate key, not a Lichess game identifier. Preparation creates one `game_move` row per mainline ply, linking mover, game-time rating, move, and before/after FEN. No position-label or split tables belong in this database.
 
 ### `puzzle` 
 
@@ -236,84 +209,8 @@ One row is one mainline move in one retained game, keyed by (`game_id`, `ply`). 
 | `fen_before` | `TEXT NOT NULL` | Board state immediately before this move |
 | `fen_after` | `TEXT NOT NULL` | Board state immediately after this move |
 
-### Puzzle sequence tables (Phase 2)
 
-`src/build_puzzle_positions.py` builds these tables from the normalized puzzle records. The preparation CLI also rebuilds them as part of a complete data preparation run. The first source UCI move is the opponent's setup move; solver-decision move indices are normally 1, 3, 5, and so on. The row before each solver move is a model input. Setup and opponent-reply rows preserve the full line as context but are not tactic-decision examples. There is no terminal-state row after the last move.
-
-#### `puzzle_sequence`
-
-One row per puzzle, including puzzles with no target motif/mate-pattern labels. `sequence_status` is `ready`, `empty_tactic_set`, `target_set_exceeds_solver_positions`, `no_solver_positions`, or `invalid_sequence`.
-
-| Column | SQLite type / nullability | Meaning |
-|---|---|---|
-| `puzzle_id` | `TEXT NOT NULL`, primary key and foreign key | Source puzzle identity |
-| `source_game_key` | `TEXT`, nullable | Normalized source-game URL without fragment/query; a grouping aid, not a game identity guarantee |
-| `puzzle_rating_band` | `TEXT NOT NULL` | Puzzle difficulty band, e.g. `1200-1299` |
-| `tactic_labels_json` | `TEXT NOT NULL` | Sorted JSON array of source puzzle themes intersected with Phase 1's 41-theme target vocabulary |
-| `tactic_label_count` | `INTEGER NOT NULL` | Number of distinct target themes in that puzzle |
-| `solver_position_count` | `INTEGER NOT NULL` | Number of solver-decision positions in the legal line |
-| `empty_tactic_set` | `INTEGER NOT NULL` | 1 when the puzzle has no theme in the target vocabulary |
-| `no_solver_positions` | `INTEGER NOT NULL` | 1 when the legal line contains no solver decision |
-| `target_count_exceeds_solver_positions` | `INTEGER NOT NULL` | 1 when one-label-per-position exact set coverage would be impossible; retained as a historical structural flag even though Phase 4 multi-label positions can represent these puzzle tag sets |
-| `exact_set_eligible` | `INTEGER NOT NULL` | 1 when target set is nonempty and can fit within the solver-position count |
-| `sequence_status` | `TEXT NOT NULL` | Summary status; see statuses above |
-
-#### `puzzle_position`
-
-One row per source UCI move, recording the position immediately before that move. Composite primary key: (`puzzle_id`, `move_index`). `move_index` is zero-based and matches the token index in source `Moves`. `position_key` hashes piece placement, side to move, castling rights, and en-passant square; it excludes FEN move counters and repetition history. `fen_before` and `fen_after` retain full generated FEN state.
-
-| Column | SQLite type / nullability | Meaning |
-|---|---|---|
-| `puzzle_id` | `TEXT NOT NULL`, foreign key | Source puzzle identity |
-| `move_index` | `INTEGER NOT NULL` | Zero-based source UCI token index |
-| `move_role` | `TEXT NOT NULL` | `setup`, `solver`, or `opponent_reply` |
-| `is_solver_decision` | `INTEGER NOT NULL` | 1 only when the position is before a solver move |
-| `side_to_move` | `TEXT NOT NULL` | `white` or `black` before the recorded move |
-| `fen_before` | `TEXT NOT NULL` | Board state before the recorded move |
-| `uci` | `TEXT NOT NULL` | Source move token |
-| `san` | `TEXT NOT NULL` | Move in standard algebraic notation |
-| `fen_after` | `TEXT NOT NULL` | Board state after the recorded move |
-| `position_key` | `TEXT NOT NULL` | Deterministic hash used to find duplicate tactical states |
-| `source_game_key` | `TEXT`, nullable | Normalized source-game grouping aid |
-| `puzzle_rating_band` | `TEXT NOT NULL` | Puzzle difficulty band |
-| `is_accepted_solution_move` | `INTEGER NOT NULL` | 1 for solver moves in the puzzle's provided solution line; not an objective best-move claim elsewhere |
-
-#### `puzzle_position_tactic`
-
-One row per weak puzzle-tag link to a solver-decision position. Composite primary key: (`puzzle_id`, `move_index`, `theme`). These are puzzle-level labels linked to each solver position and its move, not verified local tactic annotations.
-
-| Column | SQLite type / nullability | Meaning |
-|---|---|---|
-| `puzzle_id`, `move_index` | `TEXT` / `INTEGER`, composite foreign key | Solver-decision position receiving the weak label link |
-| `theme` | `TEXT NOT NULL`, foreign key with `puzzle_id` | Target motif/mate-pattern theme from the source puzzle |
-| `label_scope` | `TEXT NOT NULL` | `puzzle_weak` for current generated links; reserved `position_reviewed` for future reviewed local labels |
-
-#### `puzzle_sequence_error`
-
-One row per puzzle whose FEN or UCI sequence could not be expanded. The source puzzle row is preserved and no partial position rows are committed for that puzzle.
-
-| Column | SQLite type / nullability | Meaning |
-|---|---|---|
-| `puzzle_id` | `TEXT NOT NULL`, primary key and foreign key | Puzzle with a sequence-build failure |
-| `error_code` | `TEXT NOT NULL` | `invalid_fen`, `empty_move_sequence`, or `invalid_move_sequence` |
-| `error_message` | `TEXT NOT NULL` | Actionable parsing/legality detail |
-| `move_index` | `INTEGER`, nullable | Zero-based move token index when failure occurred on a move |
-
-### `puzzle_split` (Phase 3)
-
-One row per puzzle. Grouping is by connected components of puzzles that share a normalized source-game key or tactical-position key; all rows from one puzzle stay in one group. Partition assignments are group-wide. The target is 80/20 within each puzzle-rating band, while keeping groups intact and ensuring each observed target tactic is represented in training. See `artifacts/position_sequence_audit.md` for achieved counts and rare-label support.
-
-| Column | SQLite type / nullability | Meaning |
-|---|---|---|
-| `puzzle_id` | `TEXT NOT NULL`, primary key and foreign key | Puzzle assigned to a partition |
-| `group_id` | `TEXT NOT NULL` | Stable hash of sorted puzzle IDs in the leakage group |
-| `partition` | `TEXT NOT NULL` | `train` or `heldout` |
-| `puzzle_rating_band` | `TEXT NOT NULL` | Puzzle difficulty band used for stratification/reporting |
-| `group_reasons_json` | `TEXT NOT NULL` | Sorted reasons: shared source game, shared tactical position, or standalone puzzle group |
-| `assignment_seed` | `INTEGER NOT NULL` | Seed used for deterministic group tie-breaking |
-| `heldout_fraction` | `REAL NOT NULL` | Requested held-out fraction (0.2 in the current run) |
-
-## 5. Binary theme matrix: `data/processed/puzzle_theme_matrix.csv`
+## 6. Binary theme matrix: `data/processed/puzzle_theme_matrix.csv`
 
 Each row is one puzzle, keyed by the first column `PuzzleId`. There are 72 additional columns, one for every distinct theme appearing in the current frozen puzzle sample. The exact current column names are:
 
@@ -321,44 +218,20 @@ Each row is one puzzle, keyed by the first column `PuzzleId`. There are 72 addit
 
 For each theme column, `1` means the puzzle's `Themes` cell contains that exact tag and `0` means it does not. These are multi-hot indicators: a row can contain many ones. A zero means “tag absent,” not “theme unknown.” Each label's chess meaning is defined by Lichess's [theme reference](https://lichess.org/training/themes). This representation drops the original ordering of labels and does not carry puzzle attributes other than the `PuzzleId` join key and theme membership.
 
-## 6. Provenance manifest: `data/processed/provenance_manifest.json`
 
-One JSON object describes the generated run. Its top-level keys and meanings are:
+## 7. Provenance manifest: `data/processed/provenance_manifest.json`
 
-| Key | Meaning |
-|---|---|
-| `seed` | Integer seed for deterministic puzzle and game reservoir sampling |
-| `filters` | Puzzle rating/popularity/play constraints, both-player Elo range, and project clock-budget filter |
-| `game_scan` | Scan method and scope, byte cap, compressed bytes consumed during scan, number of games scanned, number passing header filters, cap flag, and whether a full-file PGN SHA-256 was computed |
-| `sources` | Array of immutable-source records: path, full source size in bytes, digest, digest scope (`full` or `prefix`), and number of bytes actually hashed |
-| `acquisitions` | Optional records for explicitly requested downloads, including public URL, destination path, downloaded size/hash and complete/partial status; existing local files are recorded as preserved rather than overwritten |
-| `outputs` | Paths to frozen puzzle CSV, PGN files, and the SQLite database containing derived position sequences |
-| `counts` | Generated puzzle/theme/game/move counts, puzzle counts by difficulty band, player appearances by game-time Elo band, and configured per-band targets |
-| `completion` | Complete/partial status, whether each scan completed, elapsed seconds, and puzzle/player-rating band coverage gaps. A scan-capped result remains usable partial output and is not reported as complete coverage. |
-| `exploratory_audit` | Audit artifact paths, audited row counts, sample scope, and recorded interpretation limits |
-| `position_sequence_build` | Position schema version, sequence/weak-label semantics, and note that grouped split assignment is deferred |
-| `position_split` | Grouping and assignment rules, seed, achieved puzzle counts, and tactic-coverage checks |
-| `phase4_tactic_detector` | Model version, seed, eligible train/held-out counts, exact-set results, artifact paths, and weak-label status |
+The manifest records the seed and filters, immutable source paths and sizes, SHA-256 values and hash scopes, scan scope, completion state, output paths, and counts for the frozen inputs and four normalized database tables. The current schema marker is `source-normalized-v1`; its table list is `puzzle`, `puzzle_theme`, `game`, and `game_move`.
 
-For the current run, the puzzle source has a full-file hash. The PGN source is explicitly marked `hash_scope: "prefix"`; never cite that digest as a full-file checksum.
+The puzzle source has a full-file hash. The compressed PGN source is 30,885,485,643 bytes, but the current sample and hash cover only 536,883,200 bytes of a compressed prefix. The PGN hash is not a full-file digest, and the sample is not representative of the full monthly archive. Raw compressed sources remain immutable on the SD card. Never decompress the full PGN archive to disk.
 
-Current Phase 2 counts in the manifest are 39,398 pre-move states: 8,000 setup states, 19,699 solver-decision states, and 11,699 opponent-reply states. All 8,000 puzzle sequences expanded successfully. Of the 8,000 puzzles, 3,157 have no target-vocabulary theme; 162 have more tactic themes than solver-decision positions and were structurally ineligible under the original one-label-per-position rule; 4,681 were eligible under that original rule. Phase 4 multi-label training now includes those 162 when they have solver positions.
+The manifest's source counts describe frozen/normalized records only. Derived model outputs and evaluation results must be recorded separately and must not be added as source fields or tables.
 
-Phase 3 assigned all 8,000 puzzles to 7,999 leakage groups: 6,400 train and 1,600 held out. Every puzzle-rating band has exactly 800 train and 200 held-out puzzles. The groups include one pair sharing a tactical-position key; no normalized source-game key linked multiple puzzles. All 41 target themes occur in the sample and in training, and no held-out theme is unseen in training. `dovetailMate` occurs in one indivisible group, so its puzzle is in training and it has no held-out estimate. These are split and coverage counts, not model performance or locally verified position labels. The JSON and Markdown audit artifacts include per-theme support and limits.
+## 8. Audit artifacts
 
-Phase 4 v3 trained on 10,060 solver positions from 3,882 training puzzles, including 130 previously structurally ineligible puzzles, using independent sigmoid outputs and a sequence-level noisy-OR objective. It scored all 3,943 held-out solver positions, including 32 previously structurally ineligible puzzles; 961 nonempty held-out puzzles were eligible for tag-set evaluation. At the default relative threshold of 75%, exact puzzle-tag set recovery was 106/961 (11.03%) versus 123/961 (12.80%) for the prevalence baseline. Model tag-set micro-F1 was 0.222 and macro-F1 was 0.023; baseline micro-F1 was 0.176 and macro-F1 was 0.009. The group-bootstrap 95% interval for exact recovery was 9.16%–13.17%, overlapping the baseline point estimate. Multiple tags were predicted for 535/2,517 (21.3%) eligible held-out positions. Scores are weak puzzle-tag results, not verified local tactic accuracy. `dovetailMate` had no positive support in the eligible held-out set.
+`artifacts/exploratory_audit.json` contains descriptive coverage and missingness summaries for frozen puzzle and game inputs; its Markdown companion is a rendered report. `artifacts/phase1_codebase_data_audit.json` records the inspected source schema, source counts, provenance scope, and resulting clean-slate schema; its Markdown companion explains the code/data boundary and cleanup. Neither report supplies local tactic ground truth or model-performance evidence.
 
-In the manual annotation packet, each row includes `puzzle_move_count`, the number of UCI move tokens in the complete puzzle line, including the opponent setup move and all later solver and opponent moves. The annotation CLI displays this count and all puzzle tactic tags by default. For every puzzle with exactly one solver position, all its target tactic tags are assigned to that position; keep it reviewed only if its existing labels already match all source tags, otherwise mark it `weak_auto_labeled`. For puzzles whose target tags are all mate patterns (theme names ending in `Mate`), all those tags are assigned to every position. For puzzles with one target tag and multiple positions, that tag is copied weakly to every position. For puzzles with exactly two solver positions, `sacrifice`, and one or more mate-pattern tags (themes ending in `Mate`), every mate-pattern tag is assigned to both positions and `sacrifice` is also assigned to position 1. Existing reviewed rows are preserved unless overridden by the more specific case of exactly three tags (`attraction`, `sacrifice`, and one mate pattern) across two positions: assign all three to position 1 and only the mate pattern to position 2. Reclassified rows are marked `weak_auto_labeled`. These are weak sequence-derived labels, not human-verified local annotations; other multi-tag puzzles are not auto-propagated unless covered by a documented policy.
-
-The database-wide worksheet is generated by `src/apply_database_autofill.py`. It applies the same propagation rules to all target-tagged puzzles and their solver positions in `data/processed/project.sqlite`, without modifying that source database or the editable manual worksheet. The coverage CSV reports both distinct position support and distinct puzzle support, since multiple positions from one puzzle are clustered evidence. Results are specific to the processed 8,000-puzzle sample and do not establish locally verified tactics.
-
-## 7. Audit artifacts
-
-`exploratory_audit.json` contains one object with these sections: `audit_timestamp_utc` (when the audit ran), `inputs` (paths audited), `manifest_summary` (filters and source/scan scope), `puzzles` (row count, rating summary, missingness, theme counts, and DailyDate coverage), `games` (row count, Elo summaries, missing headers, date coverage, and time-control counts), and `baseline_and_limits` (plain-language limitations).
-
-`exploratory_audit.md` is a rendered report of those results; it has no independent row-level observations. Rerun it with `python src\audit_data.py` after regenerating or changing the frozen sample.
-
-## 8. References and interpretation cautions
+## 9. References and interpretation cautions
 
 - [Lichess Open Database](https://database.lichess.org/): source CSV schema, puzzle field notes, monthly PGN export, sample PGN tags, Glicko-2 Elo note, and CC0 release terms.
 - [Lichess Puzzle Themes](https://lichess.org/training/themes): theme names and descriptions.

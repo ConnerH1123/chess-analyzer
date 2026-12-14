@@ -1,0 +1,365 @@
+{
+  "audit_date": "2026-12-14",
+  "status": "complete",
+  "scope": {
+    "raw_archives_scanned_during_audit": false,
+    "raw_archives_modified": false,
+    "full_pgn_decompressed_to_disk": false,
+    "git_history_rewritten": false
+  },
+  "source_provenance": [
+    {
+      "path": "D:\\chess_data\\raw\\lichess_db_puzzle.csv.zst",
+      "bytes": 311006374,
+      "bytes_hashed": 311006374,
+      "hash_scope": "full",
+      "sha256": "5ca83388981ff2f480ebc2e18f532bef820ec89312ec0583cd5c19a9d52ef12a"
+    },
+    {
+      "path": "D:\\chess_data\\raw\\lichess_db_standard_rated_2026-11.pgn.zst",
+      "bytes": 30885485643,
+      "bytes_hashed": 536883200,
+      "hash_scope": "prefix",
+      "sample_scope": "512 MiB compressed prefix",
+      "sha256": "878bb2c052cc09c34146d65305b6ab27162af1970a39c19fb02e9ceee99c9fb5"
+    }
+  ],
+  "frozen_counts": {
+    "puzzles": 8000,
+    "themes": 72,
+    "theme_links": 35509,
+    "games": 1000,
+    "game_moves": 66347
+  },
+  "schema_before_cleanup": {
+    "tables": [
+      "game",
+      "game_move",
+      "puzzle",
+      "puzzle_position",
+      "puzzle_position_tactic",
+      "puzzle_sequence",
+      "puzzle_sequence_error",
+      "puzzle_split",
+      "puzzle_theme"
+    ],
+    "removed_derived_table_rows": {
+      "puzzle_position": 39398,
+      "puzzle_position_tactic": 19075,
+      "puzzle_sequence": 8000,
+      "puzzle_sequence_error": 0,
+      "puzzle_split": 8000
+    },
+    "position_link_scope": "All prior puzzle_position_tactic rows were puzzle-weak links, not human-reviewed position labels."
+  },
+  "schema_after_cleanup": {
+    "version": "source-normalized-v1",
+    "sha256": "5edfcbd14bd177b706ed94b602ca7487ecaf49b45d949560e8af8185f4241684",
+    "integrity_check": "ok",
+    "foreign_key_check_errors": 0,
+    "tables": [
+      {
+        "name": "game",
+        "rows": 1000,
+        "create_sql": "CREATE TABLE game (game_id INTEGER PRIMARY KEY, headers_json TEXT NOT NULL, pgn TEXT NOT NULL)",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "game_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "primary_key_ordinal": 1
+          },
+          {
+            "cid": 1,
+            "name": "headers_json",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "primary_key_ordinal": 0
+          },
+          {
+            "cid": 2,
+            "name": "pgn",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "primary_key_ordinal": 0
+          }
+        ],
+        "foreign_keys": [],
+        "indexes": []
+      },
+      {
+        "name": "game_move",
+        "rows": 66347,
+        "create_sql": "CREATE TABLE game_move (game_id INTEGER NOT NULL REFERENCES game(game_id), ply INTEGER NOT NULL, side TEXT NOT NULL, player_name TEXT, player_rating INTEGER NOT NULL, player_rating_band TEXT NOT NULL, uci TEXT NOT NULL, san TEXT NOT NULL, fen_before TEXT NOT NULL, fen_after TEXT NOT NULL, PRIMARY KEY (game_id, ply))",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "game_id",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "primary_key_ordinal": 1
+          },
+          {
+            "cid": 1,
+            "name": "ply",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "primary_key_ordinal": 2
+          },
+          {
+            "cid": 2,
+            "name": "side",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "primary_key_ordinal": 0
+          },
+          {
+            "cid": 3,
+            "name": "player_name",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "primary_key_ordinal": 0
+          },
+          {
+            "cid": 4,
+            "name": "player_rating",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "primary_key_ordinal": 0
+          },
+          {
+            "cid": 5,
+            "name": "player_rating_band",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "primary_key_ordinal": 0
+          },
+          {
+            "cid": 6,
+            "name": "uci",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "primary_key_ordinal": 0
+          },
+          {
+            "cid": 7,
+            "name": "san",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "primary_key_ordinal": 0
+          },
+          {
+            "cid": 8,
+            "name": "fen_before",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "primary_key_ordinal": 0
+          },
+          {
+            "cid": 9,
+            "name": "fen_after",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "primary_key_ordinal": 0
+          }
+        ],
+        "foreign_keys": [
+          {
+            "id": 0,
+            "sequence": 0,
+            "table": "game",
+            "from": "game_id",
+            "to": "game_id",
+            "on_update": "NO ACTION",
+            "on_delete": "NO ACTION",
+            "match": "NONE"
+          }
+        ],
+        "indexes": [
+          {
+            "name": "sqlite_autoindex_game_move_1",
+            "unique": true,
+            "origin": "pk",
+            "partial": false
+          }
+        ]
+      },
+      {
+        "name": "puzzle",
+        "rows": 8000,
+        "create_sql": "CREATE TABLE puzzle (puzzle_id TEXT PRIMARY KEY, fen TEXT NOT NULL, moves_uci TEXT NOT NULL, rating INTEGER NOT NULL, rating_deviation INTEGER, popularity INTEGER, plays INTEGER, game_url TEXT, opening_tags TEXT, daily_date TEXT)",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "puzzle_id",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "primary_key_ordinal": 1
+          },
+          {
+            "cid": 1,
+            "name": "fen",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "primary_key_ordinal": 0
+          },
+          {
+            "cid": 2,
+            "name": "moves_uci",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "primary_key_ordinal": 0
+          },
+          {
+            "cid": 3,
+            "name": "rating",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "primary_key_ordinal": 0
+          },
+          {
+            "cid": 4,
+            "name": "rating_deviation",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "primary_key_ordinal": 0
+          },
+          {
+            "cid": 5,
+            "name": "popularity",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "primary_key_ordinal": 0
+          },
+          {
+            "cid": 6,
+            "name": "plays",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "primary_key_ordinal": 0
+          },
+          {
+            "cid": 7,
+            "name": "game_url",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "primary_key_ordinal": 0
+          },
+          {
+            "cid": 8,
+            "name": "opening_tags",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "primary_key_ordinal": 0
+          },
+          {
+            "cid": 9,
+            "name": "daily_date",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "primary_key_ordinal": 0
+          }
+        ],
+        "foreign_keys": [],
+        "indexes": [
+          {
+            "name": "sqlite_autoindex_puzzle_1",
+            "unique": true,
+            "origin": "pk",
+            "partial": false
+          }
+        ]
+      },
+      {
+        "name": "puzzle_theme",
+        "rows": 35509,
+        "create_sql": "CREATE TABLE puzzle_theme (puzzle_id TEXT NOT NULL REFERENCES puzzle(puzzle_id), theme TEXT NOT NULL, PRIMARY KEY (puzzle_id, theme))",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "puzzle_id",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "primary_key_ordinal": 1
+          },
+          {
+            "cid": 1,
+            "name": "theme",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "primary_key_ordinal": 2
+          }
+        ],
+        "foreign_keys": [
+          {
+            "id": 0,
+            "sequence": 0,
+            "table": "puzzle",
+            "from": "puzzle_id",
+            "to": "puzzle_id",
+            "on_update": "NO ACTION",
+            "on_delete": "NO ACTION",
+            "match": "NONE"
+          }
+        ],
+        "indexes": [
+          {
+            "name": "sqlite_autoindex_puzzle_theme_1",
+            "unique": true,
+            "origin": "pk",
+            "partial": false
+          }
+        ]
+      }
+    ]
+  },
+  "repository_state": {
+    "retained_code": [
+      "src/cli.py",
+      "src/prepare_data.py",
+      "src/audit_data.py",
+      "tests/test_pipeline.py"
+    ],
+    "training_or_game_review_implementation_present": false,
+    "annotation_data_or_tools_present": false,
+    "historical_model_artifacts_present": false
+  },
+  "data_semantics": {
+    "puzzle_themes": "Source puzzle-level labels; not verified position labels.",
+    "puzzle_rating": "Puzzle difficulty, distinct from game-player Elo.",
+    "puzzle_fen": "Before the opponent setup move; the first UCI move is setup.",
+    "game_id": "Local SQLite surrogate key.",
+    "game_move_ply": "One-based mainline ply across both sides."
+  },
+  "known_limits": [
+    "The compressed PGN scan/sample is a capped prefix, not a representative sample of the complete monthly archive.",
+    "No model target, helpfulness rule, training split, or position-level reference standard is implemented.",
+    "The theme matrix preserves puzzle-theme membership but not relational move/game structure."
+  ]
+}

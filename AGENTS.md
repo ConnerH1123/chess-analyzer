@@ -1,50 +1,35 @@
 # Project Instructions
 
-## Objective and prototype boundary
+## Objective and current phase
 
-Build a time-bounded prototype that accepts one user-supplied chess game and flags candidate moments where a supported tactic may be available. Show tactic hypotheses, legal candidate moves, board/move context, and uncertainty for the user to assess. The consequential question is:
+The eventual product is a single-game chess review that accepts one user-supplied PGN and presents candidate tactical opportunities for user assessment. Puzzle difficulty `Rating` and game-player `Elo` are distinct and must never be conflated.
 
-> Given one chess game, to what extent can the prototype surface candidate tactical strengths and possible weaknesses by presenting tactic-label hypotheses alongside Stockfish move analysis, so the player can identify areas for further chess improvement?
-
-The only product in scope is a single-game review: read one PGN mainline, preserve each ply and side to move, analyze positions before moves, and show candidate tactic labels and legal candidate moves for user review. Display game ratings when present, but do not make rating-band claims, rating conversions, cross-game player comparisons, or study recommendations in this pivot.
-
-
-## Required portfolio package and rubric
-
-1. Reproducible package and integration: CLI/script entry point, README, deterministic seeds, pinned requirements, pytest checks, generated artifacts, zero secrets/private data, system charter and artifact registry, backward/forward trace, and controlled failure/repair.
-2. Concise system report and written/video defense: decision-first framing, 1,500–2,000 word written defense, legible evidence assets, 5-minute video walkthrough, and explicit distinction between personally verified work and AI assistance.
-3. Observation/semantics/representation: domain boundary, provenance inventory, immutable-source hashes/sizes/paths, exact data dictionary, ontology and identity/temporal/rating semantics, normalized relational representation, materially different second representation, and explicit translation losses.
-4. Evidence/reasoning: exploratory audit and baseline, primary model with held-out evaluation, uncertainty intervals, causal discipline, and honest failure limits. Clearly distinguish puzzle-label prediction from game move-quality validation.
-5. Simulation/alternatives/decision: represented world, verification/validation/replications/sensitivity, objectives/constraints/trade-offs, bounded recommendation, and separate decision authority.
-6. Bounded AI: purpose, context/semantic dependencies, model/tool/skill versions, evaluation cases, authorization envelope, observable trace including agent sessions/prompts, red-team and regression cases, and AI-assistance log with personal verification.
-7. Feedback/responsibility/revision: expected consequences, monitoring, contestability, ownership, stop/escalation, correction, supersession, and retirement triggers.
+The repository is currently at a clean Phase 1 baseline. No tactic model, annotation workflow, position-label dataset, or game-review CLI is active. Do not restore or assume the retired position-label, sequence-model, split, or game-review implementation. Future training design is intentionally open.
 
 ## Data sources and handling
 
-Raw immutable inputs are on the SD card:
+Immutable raw inputs are on the SD card:
 
 - `D:\chess_data\raw\lichess_db_puzzle.csv.zst`
 - `D:\chess_data\raw\lichess_db_standard_rated_2026-11.pgn.zst`
 
-Do not decompress the full PGN archive to disk. Use `zstandard.ZstdDecompressor().stream_reader` and `chess.pgn.read_game` to filter and retain a deterministic bounded sample. Hash and size original compressed inputs; never modify them. Puzzle CSV columns and meanings follow the Lichess Open Database documentation (`https://database.lichess.org/`). Puzzle `FEN` is before the opponent's setup move; apply the first UCI move before describing the solver position. Theme names follow `https://lichess.org/training/themes`. Cite library/schema references in code or docs when adding behavior. Cite and date online research used to define labels.
+Never modify these inputs or decompress the full PGN archive to disk. Use streaming decompression and record source size, hash, and hash scope. The current PGN sample/hash is from a capped compressed prefix; never present it as a full-archive sample or full-file hash.
 
-The CLI's default time-bounded mode scans at most a compressed PGN prefix and records the hash scope in the provenance manifest. Use `--game-scan-mib 0 --hash-full-game-source` when a complete PGN scan and full-file hash are required; never present a prefix hash as a full-source hash.
+Preserve the frozen slices and normalized source records. `data/processed/project.sqlite` contains only `puzzle`, `puzzle_theme`, `game`, and `game_move`. Source puzzle themes are puzzle-level metadata, not human-verified position labels. Do not add position-linked labels or training artifacts to this database without an explicit design decision.
 
 ## Engineering standards
 
-- Modular Python, type hints, Google-style docstrings, deterministic random seeds, and pinned dependencies.
-- No hardcoded secrets or machine-specific paths beyond documented defaults; allow CLI overrides.
-- Preserve raw source records; generated slices, position sequences, model outputs, and manifests belong under `data/` or documented artifact locations.
-- Add/update focused `pytest` coverage for behavior and schema. Never fabricate fields, statistics, or results.
-- Keep controlled failures actionable (missing source, schema mismatch, malformed record); document repair steps.
-- Do not call exploratory game scores validated measures of chess strength. Keep every model's target, reference standard, split, metric, support, and abstention behavior explicit.
+- Make small, typed, testable changes and preserve existing source-data semantics.
+- Keep generated artifacts under documented `data/` or `artifacts/` locations.
+- Use deterministic seeds and pinned dependencies for reproducible sampling/training.
+- Add focused pytest coverage for new behavior and schema contracts.
+- Surface missing-source, schema, and malformed-record failures clearly.
+- Do not claim that puzzle tags, engine analysis, or exploratory game scores establish tactical accuracy or chess strength.
+- Update directly related documentation when behavior changes.
 
-## Collaboration, trace, and authorship
+## Collaboration and evidence
 
-- Before editing, present a concise plan naming affected structure and outputs.
-- The user's session-recording extension records AI/agent activity. Do not add duplicate entries to `logs/ai_session_log.md`. Do not claim to know or reproduce hidden transcript content.
-- Agent-delegated design choices must be documented with the choice, rationale, date/version, and evidence. Keep choices explicitly open until made.
-- Mark AI-drafted material and distinguish it from user-verified findings. The user personally verifies empirical claims and final deliverables.
-- Do not invent results or represent AI-generated analysis as personally performed verification.
-
-`AGENT.md` is not maintained separately; this `AGENTS.md` is canonical.
+- Before editing, provide a concise plan naming affected files and outputs.
+- Do not duplicate AI session entries in `logs/ai_session_log.md`; the session-recording extension is authoritative.
+- Mark AI-drafted material and do not claim user verification of empirical findings.
+- `AGENTS.md` is the canonical project-specific agent guidance.
