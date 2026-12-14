@@ -8,20 +8,6 @@ Build a time-bounded prototype that accepts one user-supplied chess game and fla
 
 The only product in scope is a single-game review: read one PGN mainline, preserve each ply and side to move, analyze positions before moves, and show candidate tactic labels and legal candidate moves for user review. Display game ratings when present, but do not make rating-band claims, rating conversions, cross-game player comparisons, or study recommendations in this pivot.
 
-The project assumes for prototype purposes that Lichess puzzle solution moves represent accepted responses for their puzzle positions. Puzzle tags and database-wide auto-filled labels are weak supervision, not verified local labels. The current models have not established reliable game-position detection or move selection: on held-out auto-labeled positions, the hybrid model's exact-set accuracy was 17.4%, below the sequence-only model's 18.0% and position-label prevalence baseline's 19.5%. Thus game outputs must be described as candidate flags, not validated tactical discoveries or objectively best moves. Show model scores, coverage, abstentions, played move, and any engine lines; keep user judgment central.
-
-### Intended process
-
-1. Accept one PGN file and analyze its first mainline; support both sides by default or a selected side.
-2. Use the saved puzzle-trained detector only as an experimental position-screening component. Keep all puzzle tags and policy-generated local tags explicitly weak.
-3. Parse the game with `python-chess`; reject malformed PGN and illegal mainline moves with actionable errors.
-4. Apply a documented score floor and relative threshold with abstention. Scores are not calibrated probabilities.
-5. Generate Stockfish MultiPV lines and a played-move comparison when the executable is available. Record search depth and line count in the report, and present lines as references, not ground truth. Do not claim a move executes a predicted tactic until that position-move link is validated.
-6. Render board, ply, side, played move, tactic candidates, scores, Stockfish lines, and limitations in a Markdown report. Manually inspect representative reports, including a no-supported-tactic case; record false positives, misses, and input failures.
-
-This is a single-game demonstration, not a validated chess-strength assessment. Puzzle holdout assesses puzzle-derived labels and solutions, not independent game-position accuracy or chess optimality. Do not claim that a suggested tactic is objectively best, that the player missed it without review, or that results imply a rating weakness or study recommendation.
-
-Deadline: Friday, December 11, 2026 at 11:59 p.m. Mountain Time.
 
 ## Required portfolio package and rubric
 
