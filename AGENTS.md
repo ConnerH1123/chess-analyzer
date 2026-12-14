@@ -4,7 +4,7 @@
 
 The eventual product is a single-game chess review that accepts one user-supplied PGN and presents candidate tactical opportunities for user assessment. Puzzle difficulty `Rating` and game-player `Elo` are distinct and must never be conflated.
 
-The repository is currently at a clean Phase 1 baseline. No tactic model, annotation workflow, position-label dataset, or game-review CLI is active. Do not restore or assume the retired position-label, sequence-model, split, or game-review implementation. Future training design is intentionally open.
+The source tables remain at the clean Phase 1 baseline. Phase 2 now provides a separate builder for heuristic Stockfish-screened `noTactic` game streams; these are not human-verified position labels. No tactic model, annotation workflow, or game-review CLI is active. Do not restore or assume the retired position-label, sequence-model, split, or game-review implementation. Future training design is intentionally open.
 
 ## Data sources and handling
 
