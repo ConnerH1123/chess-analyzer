@@ -72,7 +72,7 @@ The game subset is a seeded reservoir sample from a 512 MiB compressed **source 
 
 This glossary covers the **72 distinct labels observed in the current 8,000-row frozen puzzle sample**. Definitions and category meanings are summarized from the [Lichess Puzzle Themes reference](https://lichess.org/training/themes), checked on 2026-12-11. Position cues are schematic verbal examples to help interpret each label; they are not extracted or validated example positions, and no board images are included here.
 
-This glossary describes source theme semantics. The project has not selected or implemented a new model target policy; source puzzle themes remain puzzle-level metadata.
+This glossary describes source theme semantics. Phase 3 selects the 37 Phase 2 motif and mate-pattern themes plus the derived `noTactic` output for its 38-element bag target. Source puzzle themes remain puzzle-level weak labels, not human-verified position labels.
 
 Lichess assigns labels to puzzles, not independently to every move in a puzzle's solution. Multiple labels can describe one puzzle. “Motif” means a tactical pattern that can often be tied to a move; “context” describes the phase or strategic setting; “outcome,” “length,” and “origin” describe puzzle attributes rather than a tactic to play. A source label or cue does not establish that a move is objectively best in another position.
 
@@ -164,7 +164,7 @@ One row is one frozen puzzle, keyed by `puzzle_id` (8,000 rows).
 
 | Column | SQLite type / nullability | Meaning |
 |---|---|---|
-| `puzzle_id` | `TEXT NOT NULL`, primary key | Source `PuzzleId` |
+| `puzzle_id` | `TEXT PRIMARY KEY` | Source `PuzzleId`; `PRAGMA table_info` reports `notnull=0` for this SQLite declaration, although the retained records have populated IDs |
 | `fen` | `TEXT NOT NULL` | Source FEN before opponent setup move |
 | `moves_uci` | `TEXT NOT NULL` | Source UCI sequence, including the setup move first |
 | `rating` | `INTEGER NOT NULL` | Source puzzle rating |
@@ -243,11 +243,29 @@ Uniqueness uses the piece-placement portion of FEN, ignoring side to move, castl
 
 The sidecar stores `source_game_id`/`source_game_group`, player and opening metadata, selected plies, stream lengths, engine screening results, source database fingerprint, engine configuration, theme counts, and output hash. Keep these group IDs for future split assignment; Phase 2 does not create train/validation/test splits. The generated examples are a separate derived artifact and must not be inserted into `project.sqlite`.
 
-## 9. Audit artifacts
+## 9. Phase 3 solver-position bags and splits
+
+Run `python -m src.prepare_phase3_data` to create the derived Phase 3 dataset under `data/derived/phase3/`. The builder reads the source-normalized database read-only, verifies its exact four-table schema, column types, primary keys, nullability, foreign keys, integrity, and hash against the provenance manifest. It also checks the Phase 2 CSV hash and verifies each negative line against the recorded `game_move` rows. No tables or training artifacts are added to `project.sqlite`.
+
+The target order is a deterministic lexical ordering of the 37 Phase 2 motif/mate-pattern themes plus `noTactic`, for **38 outputs**. A positive puzzle example must have at least one of the 37 selected source themes; puzzles with none are excluded and listed in the validation report. Other absent theme entries are zero targets, not a reason to discard a multi-label puzzle. Puzzle labels remain weak puzzle-level supervision. The Phase 2 examples have all 37 tactic targets set to zero and the explicit `noTactic` target set to one.
+
+Each puzzle line is replayed legally from `puzzle.fen`. The first UCI move is the opponent's setup move; boards are collected immediately before solver moves at zero-based move indices 1, 3, 5, and so on. The derived bag therefore contains ordered solver decision states, not the setup or opponent-reply states. The Phase 2 pool is read separately; its one-step negative bag uses the position after the setup move and before the selected player's first move. Malformed FENs, illegal moves, invalid line structure, and invalid Phase 2 source references are reported and excluded. An input-artifact hash or database schema mismatch stops the build.
+
+Each position is stored as 17 binary planes with shape `(17, 8, 8)` and dtype `uint8`: solver and opponent occupancy planes for pawn, knight, bishop, rook, queen, and king; four broadcast castling-right planes; and a one-hot en-passant-square plane. Black-to-move boards are vertically mirrored with colors swapped so the solver is represented as White. Rank 8 is tensor row 0 and file a is column 0. Puzzle rating, game-player Elo, and future moves are not feature inputs.
+
+`boards.u8` stores concatenated C-order position tensors. `examples.jsonl` maps each bag to its tensor offset, solver FENs, 38-element target, source IDs, and leakage groups. Dynamic collation pads each batch only to its longest bag and provides a separate 0/1 step mask; a bag with no valid solver state is rejected. Before temporal pooling, padded logits must be masked to negative infinity. The specified length-normalized LogSumExp is:
+
+`(1 / beta) * log(mean(exp(beta * z_t)))` over valid solver steps, with `beta=4.0`, calculated independently for each output label. This limits the tendency for longer bags to score higher only because they contain more positions.
+
+Groups combine examples sharing a local source game ID, normalized source game URL, or any piece-placement state along their solver positions. The seeded split builder reserves one group-stratified fold (20% target) as the final holdout, keeping at least one group for each label in development. It then makes five group folds within the remaining development data. CV training IDs exclude that fold's validation IDs; the final holdout stays out of CV and model selection. No-tactic examples are included at natural prevalence, without oversampling. The top-3, top-4, and top-5 constant-positive baselines select frequent tactic labels from each training fold only; holdout baseline labels are selected from development data only.
+
+The current run produced 4,389 labeled puzzle bags and 996 one-step `noTactic` bags: 5,385 examples and 12,321 solver-position tensors total. It excluded 3,611 puzzles with no selected tactic theme and reported zero malformed records. The group-stratified final holdout contains 1,077 examples; the remaining 4,308 are used for five-fold group cross-validation. The current puzzle sample has at most eight solver decision states per bag; longer bags are supported by the representation but are not present in this retained sample. Phase 3 produces input and split artifacts only; it does not train a model, calibrate thresholds, or measure tactical accuracy. The manifest records source hashes/scopes, label and channel order, split assignment policy, counts, and derived-file hashes.
+
+## 10. Audit artifacts
 
 `artifacts/exploratory_audit.json` contains descriptive coverage and missingness summaries for frozen puzzle and game inputs; its Markdown companion is a rendered report. `artifacts/phase1_codebase_data_audit.json` records the inspected source schema, source counts, provenance scope, and resulting clean-slate schema; its Markdown companion explains the code/data boundary and cleanup. Neither report supplies local tactic ground truth or model-performance evidence.
 
-## 10. References and interpretation cautions
+## 11. References and interpretation cautions
 
 - [Lichess Open Database](https://database.lichess.org/): source CSV schema, puzzle field notes, monthly PGN export, sample PGN tags, Glicko-2 Elo note, and CC0 release terms.
 - [Lichess Puzzle Themes](https://lichess.org/training/themes): theme names and descriptions.

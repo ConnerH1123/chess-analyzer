@@ -1,8 +1,8 @@
-# Chess Analyzer — Phase 2 negative-position curation
+# Chess Analyzer — Phase 3 data preparation
 
-The Phase 1 cleanup removed the previous position-labeling workflow, position-sequence tables, model trainers, saved models, and single-game review implementation. Phase 2 adds a separate Stockfish-screened `noTactic` pool from the retained games. No tactic model or game-review CLI is currently available.
+The Phase 1 cleanup removed the previous position-labeling workflow, annotation tables, model trainers, saved models, and single-game review implementation. Phase 2 adds a separate Stockfish-screened `noTactic` pool from retained games. Phase 3 prepares weak-label solver-position bags and leakage-safe splits as separate derived artifacts. No tactic model or game-review CLI is currently available.
 
-The project goal remains a single-game chess review that can surface candidate tactical opportunities for user assessment. The training method, local helpfulness criterion, and evaluation protocol have not yet been selected. Puzzle themes are source puzzle-level metadata; they are not position-level labels.
+The project goal remains a single-game chess review that can surface candidate tactical opportunities for user assessment. Phase 3 defines the data representation and split protocol; model training, a local helpfulness criterion, threshold calibration, and performance evaluation remain future work. Puzzle themes are weak puzzle-level labels, not position-level ground truth.
 
 ## Preserved data
 
@@ -33,7 +33,7 @@ python src\cli.py --seed 1800 --puzzles-per-band 1000 --game-limit 1000 --games-
 
 Override source paths with `--puzzle-source` and `--pgn-source` if needed. The default game scan is capped at 512 MiB of compressed input. `--game-scan-mib 0` scans the full compressed PGN stream; `--hash-full-game-source` computes a full-file hash but does not decompress the archive to disk.
 
-Preparation writes the frozen puzzle/game slices, normalized source tables, puzzle-theme matrix, and provenance manifest. It does not construct position-level labels, sequences, or train/heldout splits. If an existing processed database contains tables outside the four documented source-normalized tables, preparation stops with an actionable error instead of using or silently preserving them.
+Phase 1 source preparation writes the frozen puzzle/game slices, normalized source tables, puzzle-theme matrix, and provenance manifest. That source-preparation command does not construct training bags or splits. If an existing processed database contains tables outside the four documented source-normalized tables, preparation stops with an actionable error instead of using or silently preserving them.
 
 ## Audits and current status
 
@@ -75,3 +75,29 @@ For a bounded smoke run, use `--max-games` and write to separate test paths, for
 ```powershell
 python -m src.build_no_tactic_positions --max-games 8 --output data\derived\smoke_positions.csv --provenance data\derived\smoke_provenance.json
 ```
+
+## Phase 3: solver-position bags and leakage-safe splits
+
+Phase 3 derives variable-length bags of solver-to-move positions from the retained puzzle records and combines them with the separate Phase 2 `noTactic` examples. The source SQLite database remains read-only and retains only its four source-normalized tables. Puzzle themes stay weak puzzle-level labels; the Phase 3 artifacts do not claim per-position ground truth or train a model.
+
+Run the deterministic preparation with:
+
+```powershell
+python -m src.prepare_phase3_data
+```
+
+The builder validates the source database schema and hash, the Phase 2 CSV hash and provenance, and each Phase 2 move line against `game_move`. It replays puzzle lines and keeps the board before each solver move, excluding the opponent setup and reply positions. Puzzles with no selected tactic theme are excluded; malformed rows are listed and excluded.
+
+The target vector is 38-dimensional: the 37 Phase 2 motif/mate-pattern themes plus an explicit `noTactic` output. Source puzzle examples have one or more tactic targets; Phase 2 negative examples have all tactic targets off and `noTactic` on. A board is encoded as 17 binary planes with the side to move canonicalized as the solver. Dynamic collation pads only within a batch and provides a step mask. Length-normalized LogSumExp uses beta 4.0; padded step logits must be masked to negative infinity before pooling.
+
+Groups are kept together by local source game ID, normalized source game URL, and any repeated piece-placement state across solver positions. The default split reserves a 20% group-stratified final holdout and applies five-fold group cross-validation to the remaining development data. Top-3, top-4, and top-5 constant-positive baselines use label frequencies from each training fold only. No-tactic examples retain their natural prevalence; they are not oversampled.
+
+Outputs are stored under `data/derived/phase3/`:
+
+- `boards.u8` — concatenated C-order uint8 position tensors, each shaped `(17, 8, 8)`.
+- `examples.jsonl` — example IDs, source/leakage groups, tensor offsets, solver FENs, and 38-element targets.
+- `splits.json` — final holdout IDs, development folds, per-partition counts, and fold-specific baselines.
+- `validation_report.json` — malformed rows and unlabeled-target puzzles that were excluded.
+- `manifest.json` — label/channel order, split policy, source provenance, counts, and artifact hashes.
+
+This phase creates inputs and split definitions only; it does not fit thresholds, train a model, or evaluate tactical accuracy. The retained puzzle sample has at most eight solver decision positions per bag, although the representation supports longer bags.
